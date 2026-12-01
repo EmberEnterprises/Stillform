@@ -682,3 +682,56 @@ html[data-sf-reading="spacious"] .sf-v2 .sf-body {
   letter-spacing: 0.02em !important;
   word-spacing: 0.08em !important;
 }
+
+/* ══ Your State — the folded My Progress (2026-12-01) ═══════════════════════
+   Three tiles, then closed rows that open in place. Signal dot on the left,
+   hint / bar / strip on the right. Same tokens as the rest of the record. */
+.sf-v2 .sf-state-tiles{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--sf-space-8);
+  margin:var(--sf-space-16) 0 var(--sf-space-8);
+}
+.sf-v2 .sf-state-tile{
+  display:flex; flex-direction:column; gap:6px;
+  background:var(--sf-surface-raised, rgba(184,134,43,0.08));
+  border:1px solid var(--sf-border-quiet); border-radius:10px; padding:12px 10px; min-width:0;
+}
+.sf-v2 .sf-state-tile-lbl{ font-family:var(--sf-font-mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--sf-text-faint); }
+.sf-v2 .sf-state-tile-val{ font-family:var(--sf-font-serif); font-size:22px; font-weight:400; line-height:1; color:var(--sf-text-cream); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sf-v2 .sf-state-tile-sub{ font-family:var(--sf-font-sans); font-size:11px; color:var(--sf-text-quiet); }
+
+.sf-v2 .sf-state-list{ margin-top:var(--sf-space-24); border-top:1px solid var(--sf-border-emphasis); }
+.sf-v2 .sf-state-row{ border-bottom:1px solid var(--sf-border-hairline); }
+.sf-v2 .sf-state-row:last-child{ border-bottom:1px solid var(--sf-border-emphasis); }
+.sf-v2 .sf-state-row-btn{
+  display:flex; align-items:center; gap:var(--sf-space-12); width:100%; min-height:56px;
+  padding:16px 0; background:none; border:none; text-align:left; cursor:pointer;
+  color:inherit; -webkit-tap-highlight-color:transparent;
+}
+.sf-v2 .sf-state-row-title{ flex:1; min-width:0; font-family:var(--sf-font-serif); font-size:21px; font-weight:400; line-height:1.2; color:var(--sf-text-cream); }
+.sf-v2 .sf-state-row-right{ display:flex; align-items:center; gap:var(--sf-space-12); flex-shrink:0; }
+.sf-v2 .sf-state-hint{ font-family:var(--sf-font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--sf-text-quiet); white-space:nowrap; }
+.sf-v2 .sf-state-chev{ font-family:var(--sf-font-mono); font-size:14px; color:var(--sf-text-faint); width:12px; text-align:center; }
+.sf-v2 .sf-state-row.is-open .sf-state-row-title{ color:var(--sf-accent); }
+.sf-v2 .sf-state-row-body{ padding:0 0 var(--sf-space-16) calc(8px + var(--sf-space-12)); }
+.sf-v2 .sf-state-row-body .sf-sec-row:last-child{ border-bottom:none; }
+
+/* Signal dots — four states, lightness differs, never hue alone. */
+.sf-v2 .sf-state-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; flex-shrink:0; box-sizing:border-box; }
+.sf-v2 .sf-state-dot--live{ background:var(--sf-accent); }
+.sf-v2 .sf-state-dot--waiting{ background:transparent; border:1px solid var(--sf-accent); }
+.sf-v2 .sf-state-dot--new{ background:rgba(232,234,240,0.30); }
+.sf-v2 .sf-state-dot--quiet{ background:transparent; border:1px solid var(--sf-border-quiet); }
+
+/* Bar (What shifted) and seven-day strip (Your naming). */
+.sf-v2 .sf-state-bar{ display:block; width:64px; height:4px; border-radius:2px; background:var(--sf-border-quiet); overflow:hidden; }
+.sf-v2 .sf-state-bar-fill{ display:block; height:100%; background:var(--sf-accent); }
+.sf-v2 .sf-state-strip{ display:flex; gap:3px; }
+.sf-v2 .sf-state-strip-day{ display:block; width:6px; height:12px; border-radius:2px; background:var(--sf-border-quiet); }
+.sf-v2 .sf-state-strip-day.is-on{ background:rgba(232,234,240,0.30); }
+.sf-v2 .sf-state-strip-day.is-on.is-today{ background:var(--sf-accent); }
+
+.sf-v2 .sf-state-key{
+  display:flex; flex-wrap:wrap; gap:var(--sf-space-16); margin-top:var(--sf-space-16);
+  font-family:var(--sf-font-sans); font-size:11px; color:var(--sf-text-faint);
+}
+.sf-v2 .sf-state-key span{ display:inline-flex; align-items:center; gap:6px; }
