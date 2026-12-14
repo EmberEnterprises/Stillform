@@ -100,7 +100,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
     {
       key: "tempHardware",
       name: "Weather as hardware",
-      earns: "Speaks only on a genuinely extreme-temperature day \u2014 naming the weather's load so a hard day isn't misread as a self.",
+      earns: "Speaks only on a genuinely extreme-temperature day — naming the weather's load so a hard day isn't misread as a self.",
       when: "While the temperature is at the extreme.",
       item: safe(() => {
         const t = getTempHardwareNote(Date.now(), { includeDismissed: true });
@@ -110,7 +110,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
     {
       key: "leaveEarlier",
       name: "Leave earlier",
-      earns: "Speaks only when rough weather lands before something you have to travel to \u2014 plain lateness prevention.",
+      earns: "Speaks only when rough weather lands before something you have to travel to — plain lateness prevention.",
       when: "Up to about three hours before that event.",
       item: safe(() => {
         const l = getLeaveEarlierNote(Date.now(), { includeDismissed: true });
@@ -130,7 +130,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
     {
       key: "clearestWindow",
       name: "Clearest stretch",
-      earns: "Speaks only when your own calendar leaves a real uninterrupted block \u2014 naming it so the good hours go to the real work.",
+      earns: "Speaks only when your own calendar leaves a real uninterrupted block — naming it so the good hours go to the real work.",
       when: "During the day, while the stretch is still ahead.",
       item: safe(() => {
         const c = getClearestWindow(Date.now(), { includeDismissed: true });
@@ -140,7 +140,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
     {
       key: "deliberateSilence",
       name: "A clear day",
-      earns: "Speaks only when the day is genuinely light \u2014 one line so the quiet reads as 'checked, you're clear,' not absence.",
+      earns: "Speaks only when the day is genuinely light — one line so the quiet reads as 'checked, you're clear,' not absence.",
       when: "On a clear day, when nothing else has anything to say.",
       item: safe(() => {
         // Silence speaks only into real emptiness: suppress if any offer/note is live.
@@ -152,7 +152,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
     {
       key: "dayShape",
       name: "The day's shape",
-      earns: "Speaks only when your actual calendar has a real structural gap \u2014 no room to eat, or two heavy things with no breath between. Hands you the fix, never a lecture.",
+      earns: "Speaks only when your actual calendar has a real structural gap — no room to eat, or two heavy things with no breath between. Hands you the fix, never a lecture.",
       when: "During the day, while the fix still helps.",
       item: safe(() => {
         const ds = getDayShape(Date.now());
@@ -162,7 +162,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
     {
       key: "protectedRescue",
       name: "A block you protected",
-      earns: "Speaks only when something on your calendar collides with a block you marked as yours \u2014 hands you that block moved to the next free slot, ready to drop in.",
+      earns: "Speaks only when something on your calendar collides with a block you marked as yours — hands you that block moved to the next free slot, ready to drop in.",
       when: "When a conflict lands on a protected block, while there's still room today.",
       item: safe(() => {
         const r = getProtectedBlockRescue(Date.now());
@@ -172,7 +172,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
     {
       key: "middayBeat",
       name: "Midday",
-      earns: "Speaks once around midday \u2014 the middle brief between morning's orientation and evening's set-down. What's still ahead, lightly.",
+      earns: "Speaks once around midday — the middle brief between morning's orientation and evening's set-down. What's still ahead, lightly.",
       when: "Between 11 and 3, when there's something ahead to name.",
       item: safe(() => {
         const m = getMiddayBeat(Date.now(), { includeDismissed: true });
@@ -182,7 +182,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
     {
       key: "immediateDecompression",
       name: "Set it down now",
-      earns: "Speaks only when an event YOU flagged has just ended \u2014 while the residue is still live, not saved for bedtime.",
+      earns: "Speaks only when an event YOU flagged has just ended — while the residue is still live, not saved for bedtime.",
       when: "Within about twenty minutes of that event ending.",
       item: safe(() => {
         const d = getImmediateDecompression(Date.now(), { includeDismissed: true });
@@ -202,7 +202,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
     {
       key: "gapMatch",
       name: "Placed, not repeated",
-      earns: "Speaks only when a note you left yourself fits a real open gap in your own day \u2014 your reminder app still owns the reminding.",
+      earns: "Speaks only when a note you left yourself fits a real open gap in your own day — your reminder app still owns the reminding.",
       when: "When something you wrote down and a free stretch line up today.",
       item: safe(() => {
         const g = getGapMatch(Date.now(), { includeDismissed: true });
@@ -235,7 +235,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
       key: "lessonNudges",
       name: "Lesson nudges",
       earns: "Only after you've engaged the Track — the next rep on a move you named, or the next chapter you've reached.",
-      when: "Quiet for a week after \u201cnot now\u201d; any new practice reopens it.",
+      when: "Quiet for a week after “not now”; any new practice reopens it.",
       item: safe(() => {
         const n = getNextLessonNudge(LESSONS, { includeDismissed: true });
         if (!n || !n.id) return null;
@@ -252,7 +252,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
       <article className="sf-fade-enter" style={{ maxWidth: 560 }}>
-        <button type="button" onClick={onExit} aria-label="Back" style={BACK}>\u2190 back</button>
+        <button type="button" onClick={onExit} aria-label="Back" style={BACK}>← back</button>
         <EditorialBlock
           label="The Concierge"
           headline="Everything it has to say, in one place"
@@ -285,7 +285,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
                     style={{ marginTop: "var(--sf-space-8)" }}
                     onClick={() => { try { restoreOffer(v.item.key); setNonce((n) => n + 1); } catch { /* fail-silent */ } }}
                   >
-                    Bring this back to home \u2192
+                    Bring this back to home →
                   </button>
                 ) : null}
                 {v.key === "dayShape" ? (
@@ -307,7 +307,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
                       } catch { /* fail-silent */ }
                     }}
                   >
-                    Add it to my calendar \u2192
+                    Add it to my calendar →
                   </button>
                 ) : null}
                 {v.key === "protectedRescue" ? (
@@ -344,7 +344,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
                       } catch { /* fail-silent */ }
                     }}
                   >
-                    Make it mine to edit \u2192
+                    Make it mine to edit →
                   </button>
                 ) : null}
               </div>
@@ -398,22 +398,22 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
           ))}
           {typeof onCompose === "function" && (
             <button type="button" className="sf-link-quiet" onClick={onCompose} style={{ display: "block", marginTop: "var(--sf-space-24)" }}>
-              Leave a note for later \u2192
+              Leave a note for later →
             </button>
           )}
           {typeof onPromise === "function" && (
             <button type="button" className="sf-link-quiet" onClick={onPromise} style={{ display: "block", marginBottom: "var(--sf-space-12)" }}>
-              Ask me to hold a commitment \u2192
+              Ask me to hold a commitment →
             </button>
           )}
           {typeof onSetup === "function" && (
             <button type="button" className="sf-link-quiet" onClick={onSetup} style={{ display: "block", marginTop: "var(--sf-space-12)" }}>
-              How this works, and setting it up \u2192
+              How this works, and setting it up →
             </button>
           )}
           {typeof onOpenSettings === "function" && (
             <button type="button" className="sf-link-quiet" onClick={onOpenSettings} style={{ marginTop: "var(--sf-space-12)" }}>
-              The dials live in Settings \u2192
+              The dials live in Settings →
             </button>
           )}
         </section>

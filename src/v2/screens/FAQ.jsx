@@ -302,10 +302,10 @@ const ITEMS = [
   },
   {
     id: "vulnerabilities",
-    q: "What is \u201cYour vulnerabilities\u201d?",
+    q: "What is “Your vulnerabilities”?",
     a: (
       <>
-        Charged traits \u2014 a need, a sensitivity, a reflex \u2014 each seen as one trait with two
+        Charged traits — a need, a sensitivity, a reflex — each seen as one trait with two
         edges: where it tips you when it runs unseen, and where the same trait serves you. You name
         them yourself, or confirm ones Stillform surfaces from your own words. Nothing is surfaced
         without the work to move through it, and it stays on your device.
@@ -314,10 +314,10 @@ const ITEMS = [
   },
   {
     id: "protective-moves",
-    q: "What are \u201cYour protective moves\u201d?",
+    q: "What are “Your protective moves”?",
     a: (
       <>
-        The automatic moves you make under pressure \u2014 how you handle a hard truth (deflect, go
+        The automatic moves you make under pressure — how you handle a hard truth (deflect, go
         quiet, retreat into analysis) or your first reflex under threat. Each is held with both edges:
         where it once protected you, and where the old reflex costs you now. Standard equipment, never
         a flaw.
@@ -326,54 +326,54 @@ const ITEMS = [
   },
   {
     id: "your-window",
-    q: "What is \u201cYour window\u201d?",
+    q: "What is “Your window”?",
     a: (
       <>
-        Your clear-thinking zone \u2014 and which way you tip when you're pushed past it (wound up, or
+        Your clear-thinking zone — and which way you tip when you're pushed past it (wound up, or
         shut down), plus where activation tends to show up first in your body. The point is the
-        correction that matches your tilt: revved \u2192 settle, shut-down \u2192 re-engage.
+        correction that matches your tilt: revved → settle, shut-down → re-engage.
       </>
     ),
   },
   {
     id: "body-or-story",
-    q: "What is \u201cBody, or the story?\u201d",
+    q: "What is “Body, or the story?”",
     a: (
       <>
         A quick check for when a feeling might be your body rather than a verdict about your life.
-        Depleted, short on sleep, in pain, or running hot, \u201cI can't handle this\u201d can be the
+        Depleted, short on sleep, in pain, or running hot, “I can't handle this” can be the
         hardware talking. Naming which it is changes whether a sensation reads as danger or just tired.
       </>
     ),
   },
   {
     id: "whats-strong",
-    q: "What is \u201cWhat's strong in you\u201d?",
+    q: "What is “What's strong in you”?",
     a: (
       <>
         What you're genuinely good at, where it already shows, and one way to use it on purpose. Named
-        by you, or surfaced by Stillform from your own words. Not flattery \u2014 a real capacity to
+        by you, or surfaced by Stillform from your own words. Not flattery — a real capacity to
         lean on, and the bright counterweight to the harder surfaces.
       </>
     ),
   },
   {
     id: "moving-toward",
-    q: "What is \u201cWhat you're moving toward\u201d?",
+    q: "What is “What you're moving toward”?",
     a: (
       <>
         A direction you choose to move toward, what living it looks like, and one concrete step. The
-        choosing stays yours \u2014 Stillform can reflect a direction it hears in your words, but never
+        choosing stays yours — Stillform can reflect a direction it hears in your words, but never
         prescribes one.
       </>
     ),
   },
   {
     id: "reframe-or-hold",
-    q: "What is \u201cReframing, or holding it in?\u201d",
+    q: "What is “Reframing, or holding it in?”",
     a: (
       <>
-        Two ways to handle a hard feeling \u2014 reframe it (change the read so it lands differently)
+        Two ways to handle a hard feeling — reframe it (change the read so it lands differently)
         or hold it in and carry it. Most people lean one way without noticing. Seeing your lean turns
         the holding into a cue: when you catch yourself carrying something, that's the moment to
         reframe it.
@@ -382,29 +382,29 @@ const ITEMS = [
   },
   {
     id: "observer-seat",
-    q: "What is \u201cThe observer seat\u201d?",
+    q: "What is “The observer seat”?",
     a: (
       <>
         A move for stepping out of a thought to watch it, instead of being run by it. You put in a
         thought that's gripping you, and it hands the thought back from a step away. The words don't
-        change \u2014 your distance from them does, and that gap is where the choice lives.
+        change — your distance from them does, and that gap is where the choice lives.
       </>
     ),
   },
   {
     id: "triggers-concentrate",
-    q: "What is \u201cWhere your triggers concentrate\u201d?",
+    q: "What is “Where your triggers concentrate”?",
     a: (
       <>
         The layer above your triggers: across everything you've named, where the load pools, and which
-        triggers actually carry the weight. It's read from your own data, and it points the work \u2014
+        triggers actually carry the weight. It's read from your own data, and it points the work —
         aim where it concentrates, start with what shows up most.
       </>
     ),
   },
   {
     id: "how-this-works",
-    q: "What is \u201cHow this works\u201d?",
+    q: "What is “How this works”?",
     a: (
       <>
         The model underneath the practice, in plain terms: you build the vocabulary to read your own
@@ -468,7 +468,7 @@ const ITEMS = [
   },
   {
     id: "day-named",
-    q: "What is \u201cThe day, named\u201d?",
+    q: "What is “The day, named”?",
     a: (
       <>
         When you close out the evening, Stillform writes one line naming what the day taught
@@ -480,7 +480,7 @@ const ITEMS = [
   },
   {
     id: "something-surfaced",
-    q: "What is \u201cSomething surfaced\u201d on My Progress?",
+    q: "What is “Something surfaced” on My Progress?",
     a: (
       <>
         As you practice, Stillform quietly notes the discrete things you name &mdash; a feel-state,
@@ -493,8 +493,8 @@ const ITEMS = [
   },
   {
     id: "cost",
-    q: "What does \u201cgone quiet\u201d mean on my watch list?",
-    a: "A pattern you watch is confirmed when it keeps showing up in your sessions. If it then stops appearing across continued practice \u2014 real sessions, over weeks \u2014 it moves to \u201cgone quiet.\u201d That\u2019s observed change, not a cure claim: it reflects your sessions, and if the pattern shows up again it simply moves back. That\u2019s information, not a setback.",
+    q: "What does “gone quiet” mean on my watch list?",
+    a: "A pattern you watch is confirmed when it keeps showing up in your sessions. If it then stops appearing across continued practice — real sessions, over weeks — it moves to “gone quiet.” That’s observed change, not a cure claim: it reflects your sessions, and if the pattern shows up again it simply moves back. That’s information, not a setback.",
   },
   {
     q: "What does it cost?",
@@ -536,20 +536,20 @@ const ITEMS = [
   },
   {
     id: "step-out",
-    q: "The app said a pattern of mine looks active \u2014 what is that?",
+    q: "The app said a pattern of mine looks active — what is that?",
     a: (
       <>
-        Once you\u2019ve confirmed a recurring pattern in your own entries (see \u201cSomething
-        surfaced\u201d), if one of its pieces shows up again in the last few days, Stillform may
-        offer \u2014 quietly, when you open it \u2014 to step out of that pattern for a minute. Stepping
-        out is a short sensory reset; it doesn\u2019t dig back into the loop. It\u2019s only ever an
-        offer: take it or tap \u201cNot now,\u201d and it won\u2019t keep asking.
+        Once you’ve confirmed a recurring pattern in your own entries (see “Something
+        surfaced”), if one of its pieces shows up again in the last few days, Stillform may
+        offer — quietly, when you open it — to step out of that pattern for a minute. Stepping
+        out is a short sensory reset; it doesn’t dig back into the loop. It’s only ever an
+        offer: take it or tap “Not now,” and it won’t keep asking.
       </>
     ),
   },
   {
     id: "proposed-updates",
-    q: "What are \u201cProposed updates\u201d?",
+    q: "What are “Proposed updates”?",
     a: (
       <>
         Every so often, after enough sessions, the AI may propose a small change to your own
@@ -561,7 +561,7 @@ const ITEMS = [
   },
   {
     id: "pattern-shifted",
-    q: "The AI asked whether a pattern of mine has shifted \u2014 why?",
+    q: "The AI asked whether a pattern of mine has shifted — why?",
     a: (
       <>
         Once a pattern is on your watch list, the AI reads new sessions against it. If a session
@@ -572,12 +572,12 @@ const ITEMS = [
   },
   {
     id: "other-read",
-    q: "What is \u201cthe other read\u201d?",
+    q: "What is “the other read”?",
     a: (
       <>
-        When you\u2019re testing how strongly you believe a thought \u2014 in the Thought Record, or
-        from Reframe \u2014 you can ask for the strongest honest case for reading it a different way.
-        It\u2019s optional, and you always decide what to do with it. It only engages a thought that
+        When you’re testing how strongly you believe a thought — in the Thought Record, or
+        from Reframe — you can ask for the strongest honest case for reading it a different way.
+        It’s optional, and you always decide what to do with it. It only engages a thought that
         could genuinely be distorted; if what you named is a real boundary, a value, grief, or a
         fair read of a hard situation, it leaves it alone rather than talk you out of it.
       </>
