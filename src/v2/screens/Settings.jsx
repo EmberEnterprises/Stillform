@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { getProtectedBlocks, protectBlock, unprotectBlock } from "../lib/protectedBlocks.js";
 import { downloadRecord } from "../lib/dataExport.js";
 import { getAuthState } from "../lib/authApi.js";
+import { getCustomerPortalUrl } from "../lib/subscriptionApi.js";
 import { hasPin, setPin as savePin, verifyPin, clearPin } from "../lib/pinLock.js";
 import EditorialBlock from "../components/EditorialBlock.jsx";
 import CollapsibleSection from "../components/CollapsibleSection.jsx";
@@ -332,7 +333,7 @@ export default function Settings({ onExit, onNavigate }) {
         <div style={SECTION}>
           {typeof onNavigate === "function" && (
             <button type="button" className="sf-link-quiet" onClick={() => onNavigate("concierge-setup")} style={{ display: "block", marginBottom: "var(--sf-space-16)" }}>
-              How the concierge works, and setting it up \u2192
+              How the concierge works, and setting it up →
             </button>
           )}
           <p style={{ fontFamily: "var(--sf-font-serif)", fontWeight: 300, fontStyle: "italic", fontSize: "13px", lineHeight: 1.6, color: "var(--sf-text-faint)", margin: "0 0 var(--sf-space-12)" }}>
@@ -392,7 +393,7 @@ export default function Settings({ onExit, onNavigate }) {
         onClick={() => onNavigate && onNavigate("crisis-resources")}
         style={{ display: "block", margin: "0 0 var(--sf-space-24)" }}
       >
-        In a hard moment — real support, one tap \u2192
+        In a hard moment — real support, one tap →
       </button>
 
       <CollapsibleSection label="Your data">
