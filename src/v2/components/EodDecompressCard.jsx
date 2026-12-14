@@ -22,9 +22,8 @@ import {
  * @param {boolean} active — the caller's beat gate (eod window only)
  * @param {function(): void} onEnterPractice — the set-it-down route
  */
-export default function EodDecompressCard({ active = false, onEnterPractice }) {
+function EodDecompressCardInner({ active = false, onEnterPractice }) {
   // Item 9 depth: this voice is individually silenceable (concierge.eveningDecompression).
-  try { if (getPref("concierge.eveningDecompression") === false) return null; } catch { /* default: on */ }
   const [candidate, setCandidate] = useState(() => {
     if (!active) return null;
     try { return getDecompressionCandidate(); } catch { return null; }
@@ -69,3 +68,16 @@ const LINE = {
   color: "var(--sf-text-primary)",
   margin: "0 0 var(--sf-space-8)",
 };
+
+/**
+ * Item 9 depth: this voice is individually silenceable (concierge.eveningDecompression).
+ * The check lives in this wrapper (2026-12-14) so the card's hooks always
+ * run in the same order — an early return before hooks was a crash path
+ * when the preference changed while the card was mounted.
+ */
+export default function EodDecompressCard(props) {
+  let silenced = false;
+  try { silenced = getPref("concierge.eveningDecompression") === false; } catch { silenced = false; /* default: on */ }
+  if (silenced) return null;
+  return <EodDecompressCardInner {...props} />;
+}

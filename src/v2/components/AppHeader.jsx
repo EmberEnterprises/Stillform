@@ -1,4 +1,5 @@
 import React from "react";
+import { getAuthState } from "../lib/authApi.js";
 
 /**
  * AppHeader — the Stillform wordmark, the top chrome on every surface.
@@ -19,6 +20,10 @@ import React from "react";
  *              login surface is a flagged refinement).
  */
 export default function AppHeader({ onHome, onSignIn, onCrisis }) {
+  // 2026-12-14 (first native sign-in, Arlin): the label must reflect the real
+  // state. Signed in → "Account" (same destination: backup, subscription,
+  // sign out). Signed out → "Log in". Before this it said Log in forever.
+  const signedIn = (() => { try { return !!getAuthState()?.signedIn; } catch { return false; } })();
   const wordmark = (
     <>
       <span style={{ fontWeight: 300 }}>Still</span>
@@ -101,7 +106,7 @@ export default function AppHeader({ onHome, onSignIn, onCrisis }) {
             WebkitTapHighlightColor: "transparent",
           }}
         >
-          Log in
+          {signedIn ? "Account" : "Log in"}
         </button>
       ) : null}
       </div>

@@ -26,9 +26,8 @@ import {
  *
  * @param {function(): void} onOpenBrief — routes to the Pre-event Brief
  */
-export default function PreEventOffer({ onOpenBrief, onNoteForEvent }) {
+function PreEventOfferInner({ onOpenBrief, onNoteForEvent }) {
   // Item 9 depth: this voice is individually silenceable (concierge.meetingPrompts).
-  try { if (getPref("concierge.meetingPrompts") === false) return null; } catch { /* default: on */ }
   const [offer, setOffer] = useState(() => {
     try { return getUpcomingEventOffer(); } catch { return null; }
   });
@@ -65,7 +64,7 @@ export default function PreEventOffer({ onOpenBrief, onNoteForEvent }) {
         aria-label={`Prepare for ${offer.title}`}
         onClick={onOpenBrief}
       >
-        <span className="sf-sec-mark" aria-hidden="true">{"\u2197"}</span>
+        <span className="sf-sec-mark" aria-hidden="true">{"↗"}</span>
         <span className="sf-sec-row-main">
           <span className="sf-sec-row-top">
             <span className="sf-sec-name">Coming up</span>
@@ -97,4 +96,17 @@ export default function PreEventOffer({ onOpenBrief, onNoteForEvent }) {
       </div>
     </section>
   );
+}
+
+/**
+ * Item 9 depth: this voice is individually silenceable (concierge.meetingPrompts).
+ * The check lives in this wrapper (2026-12-14) so the card's hooks always
+ * run in the same order — an early return before hooks was a crash path
+ * when the preference changed while the card was mounted.
+ */
+export default function PreEventOffer(props) {
+  let silenced = false;
+  try { silenced = getPref("concierge.meetingPrompts") === false; } catch { silenced = false; /* default: on */ }
+  if (silenced) return null;
+  return <PreEventOfferInner {...props} />;
 }

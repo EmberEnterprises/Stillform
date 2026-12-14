@@ -4,6 +4,7 @@ import Button from "../components/Button.jsx";
 import MicButton from "../components/MicButton.jsx";
 import { attachNote } from "../lib/futureNotes.js";
 import { makePromise } from "../lib/selfPromises.js";
+import { takePendingNoteEvent } from "../lib/pendingNoteEvent.js";
 
 /**
  * NoteCompose — "a note to future you" (P28 attach entry point, 2026-07-15).
@@ -106,7 +107,7 @@ export default function NoteCompose({ onExit, event = null, promiseMode = false 
           label={promiseMode ? "Hold this for a day" : "A note to future you"}
           headline={promiseMode ? "Ask me to hold something." : "Leave something for later."}
           headlineSize="lg"
-          body={promiseMode ? "Name a commitment and a day. I'll hold it and surface it once when the day comes \u2014 never a nag, nothing owed back." : "Write it now; it reaches you when you'll want it. A note, never a task \u2014 read it and it's done."}
+          body={promiseMode ? "Name a commitment and a day. I'll hold it and surface it once when the day comes — never a nag, nothing owed back." : "Write it now; it reaches you when you'll want it. A note, never a task — read it and it's done."}
         />
       </div>
 
@@ -161,7 +162,7 @@ export default function NoteCompose({ onExit, event = null, promiseMode = false 
           aria-pressed={wantWord}
           style={{ fontSize: "13px" }}
         >
-          {wantWord ? "It'll speak up when it arrives \u2713" : "Want a word when it arrives, or just keep it quietly?"}
+          {wantWord ? "It'll speak up when it arrives ✓" : "Want a word when it arrives, or just keep it quietly?"}
         </button>
       </div>
       )}

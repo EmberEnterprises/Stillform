@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "security:smoke": "node scripts/security-smoke.mjs",
     "boot:smoke": "node scripts/boot-smoke.mjs",
-    "boot:static": "node scripts/boot-static.mjs"
+    "boot:static": "node scripts/boot-static.mjs",
+    "check:undef": "node scripts/check-undef.mjs"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^10.0.0",

@@ -17,9 +17,8 @@ import { getNextLessonNudge, dismissLessonNudge } from "../lib/trackProgress.js"
  *
  * @param {function(): void} onOpenLearn — routes to the Library's Learn tab
  */
-export default function LearnNudge({ onOpenLearn }) {
+function LearnNudgeInner({ onOpenLearn }) {
   // Item 9 depth: this voice is individually silenceable (concierge.lessonNudges).
-  try { if (getPref("concierge.lessonNudges") === false) return null; } catch { /* default: on */ }
   const [nudge, setNudge] = useState(() => {
     try {
       return getNextLessonNudge(LESSONS);
@@ -45,7 +44,7 @@ export default function LearnNudge({ onOpenLearn }) {
         aria-label={`Next lesson ready: ${lesson.title}`}
         onClick={onOpenLearn}
       >
-        <span className="sf-sec-mark" aria-hidden="true">{"\u25c9"}</span>
+        <span className="sf-sec-mark" aria-hidden="true">{"◉"}</span>
         <span className="sf-sec-row-main">
           <span className="sf-sec-row-top">
             <span className="sf-sec-name">{lesson.title}</span>
@@ -66,4 +65,17 @@ export default function LearnNudge({ onOpenLearn }) {
       </button>
     </section>
   );
+}
+
+/**
+ * Item 9 depth: this voice is individually silenceable (concierge.lessonNudges).
+ * The check lives in this wrapper (2026-12-14) so the card's hooks always
+ * run in the same order — an early return before hooks was a crash path
+ * when the preference changed while the card was mounted.
+ */
+export default function LearnNudge(props) {
+  let silenced = false;
+  try { silenced = getPref("concierge.lessonNudges") === false; } catch { silenced = false; /* default: on */ }
+  if (silenced) return null;
+  return <LearnNudgeInner {...props} />;
 }

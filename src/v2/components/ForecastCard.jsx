@@ -31,9 +31,8 @@ import { getPriorFrame } from "../lib/priorFrame.js";
  *
  * @param {function(): void} onEnterPractice — the get-ahead route
  */
-export default function ForecastCard({ onEnterPractice }) {
+function ForecastCardInner({ onEnterPractice }) {
   // Item 9 depth: this voice is individually silenceable (concierge.forecasts).
-  try { if (getPref("concierge.forecasts") === false) return null; } catch { /* default: on */ }
   const [followUp, setFollowUp] = useState(() => {
     try { return getPendingFollowUp(); } catch { return null; }
   });
@@ -158,3 +157,16 @@ const LINE = {
   color: "var(--sf-text-primary)",
   margin: "0 0 var(--sf-space-8)",
 };
+
+/**
+ * Item 9 depth: this voice is individually silenceable (concierge.forecasts).
+ * The check lives in this wrapper (2026-12-14) so the card's hooks always
+ * run in the same order — an early return before hooks was a crash path
+ * when the preference changed while the card was mounted.
+ */
+export default function ForecastCard(props) {
+  let silenced = false;
+  try { silenced = getPref("concierge.forecasts") === false; } catch { silenced = false; /* default: on */ }
+  if (silenced) return null;
+  return <ForecastCardInner {...props} />;
+}

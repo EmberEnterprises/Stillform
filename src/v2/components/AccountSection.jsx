@@ -141,7 +141,7 @@ export default function AccountSection({ onSubscribed } = {}) {
                 type="text"
                 inputMode="numeric"
                 autoComplete="one-time-code"
-                placeholder="6-digit code"
+                placeholder="Code from the email"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 style={INPUT}
