@@ -25,18 +25,24 @@ const r = spawnSync("npx", args, { stdio: "inherit", shell: process.platform ===
 if (r.status !== 0) { console.error("\ncheck-undef: FAIL — a name is used that was never defined or imported."); process.exit(1); }
 
 // Second guard (same day): a "→"-style escape written in JSX TEXT is not
-// an escape — it renders as the literal characters. Three screens shipped that
-// way (Settings, Concierge, BodyScan). Inside braces or quotes it is fine.
+// an escape — it renders as the literal characters. The first, regex-based
+// version of this check missed 19 of them (multi-line text, text after an
+// expression); scripts/check-jsx-escapes.mjs uses the real parser instead.
+const j = spawnSync(process.execPath, ["scripts/check-jsx-escapes.mjs"], { stdio: "inherit" });
+if (j.status !== 0) { console.error("check-undef: FAIL — a \\uXXXX escape in JSX text renders literally (node scripts/check-jsx-escapes.mjs --fix)."); process.exit(1); }
+
+// Third guard: a doubled backslash ("\\u2014") inside a JS string or template
+// is the same bug in plain code — the user sees the backslash. Two lib files
+// shipped that way (chronotype, protectedBlocks).
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 function walk(dir, out = []) {
-  for (const n of readdirSync(dir)) { const p = join(dir, n); statSync(p).isDirectory() ? walk(p, out) : /\.jsx$/.test(n) && out.push(p); }
+  for (const n of readdirSync(dir)) { const p = join(dir, n); statSync(p).isDirectory() ? (n === "__tests__" || walk(p, out)) : /\.(m?js|jsx)$/.test(n) && out.push(p); }
   return out;
 }
 const bad = [];
-for (const f of walk("src")) {
-  const lines = readFileSync(f, "utf8").split("\n");
-  lines.forEach((ln, i) => { if (/>[^<{"'`]*\\u[0-9a-fA-F]{4}[^<{"'`]*</.test(ln)) bad.push(`${f}:${i + 1}: ${ln.trim()}`); });
+for (const f of [...walk("src"), ...walk("netlify/functions")]) {
+  readFileSync(f, "utf8").split("\n").forEach((ln, i) => { if (/\\\\u[0-9a-fA-F]{4}/.test(ln)) bad.push(`${f}:${i + 1}: ${ln.trim()}`); });
 }
-if (bad.length) { console.error("check-undef: FAIL — a \\uXXXX escape in JSX text renders literally:\n  " + bad.join("\n  ")); process.exit(1); }
-console.log("check-undef: PASS (no undefined names, no literal escapes in JSX text)");
+if (bad.length) { console.error("check-undef: FAIL — a doubled-backslash \\\\uXXXX in a string renders literally:\n  " + bad.join("\n  ")); process.exit(1); }
+console.log("check-undef: PASS (no undefined names, no literal escapes in JSX text or strings)");

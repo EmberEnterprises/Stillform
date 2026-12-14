@@ -105,7 +105,7 @@ export default function CalendarImport() {
   return (
     <div>
       <p style={ROW}>
-        {count === 0 ? "Connected. No events imported yet." : `Connected \u00b7 ${count} event${count === 1 ? "" : "s"} in view.`}
+        {count === 0 ? "Connected. No events imported yet." : `Connected · ${count} event${count === 1 ? "" : "s"} in view.`}
       </p>
       {status && status.kind === "ok" && (
         <p style={FAINT}>Imported {status.n} upcoming event{status.n === 1 ? "" : "s"}.</p>
@@ -121,7 +121,7 @@ export default function CalendarImport() {
           <input type="file" accept=".ics,text/calendar" onChange={onFile} style={{ display: "none" }} />
         </label>
         <label style={{ ...IMPORT_BTN, opacity: busy ? 0.6 : 1 }}>
-          {busy ? "Reading\u2026" : "From a screenshot"}
+          {busy ? "Reading…" : "From a screenshot"}
           <input type="file" accept="image/*" onChange={onScreenshot} disabled={busy} style={{ display: "none" }} />
         </label>
         <button type="button" className="sf-link-quiet" onClick={() => setPasteOpen((v) => !v)}>
@@ -142,7 +142,7 @@ export default function CalendarImport() {
             rows={4}
             value={pasteText}
             onChange={(e) => setPasteText(e.target.value)}
-            placeholder="Paste the contents of a .ics file\u2026"
+            placeholder="Paste the contents of a .ics file…"
             aria-label="Paste ICS calendar text"
           />
           <div style={{ marginTop: "var(--sf-space-8)" }}>

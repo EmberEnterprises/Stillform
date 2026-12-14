@@ -131,7 +131,7 @@ export function getProtectedBlockRescue(nowMs = Date.now(), { dismissedIds = [] 
       id: block.id,
       label: block.label,
       conflictTitle: collider.title,
-      note: `${collider.title} lands on your ${block.label}. There's room at ${clock} \\u2014 here's ${block.label} moved there, ready to drop in.`,
+      note: `${collider.title} lands on your ${block.label}. There's room at ${clock} — here's ${block.label} moved there, ready to drop in.`,
       fix: {
         title: block.label,
         start: startMs,

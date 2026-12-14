@@ -80,7 +80,7 @@ export function getBestHours() {
     bandLabel: best.band.label,
     count: best.count,
     share: Math.round(share * 100) / 100,
-    line: `Your most engaged sessions land in the ${best.band.label}. That's your window \\u2014 worth protecting for the work that matters.`,
+    line: `Your most engaged sessions land in the ${best.band.label}. That's your window — worth protecting for the work that matters.`,
   };
 }
 

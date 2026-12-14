@@ -29,7 +29,7 @@ const AREAS = [
   {
     name: "Jaw & Face",
     prompt: "Unclench your jaw. Let your tongue rest. Soften your eyes.",
-    pointName: "GV24.5 \u2014 Third Eye Point",
+    pointName: "GV24.5 — Third Eye Point",
     pointLocation: "Place two fingers between your eyebrows, just above the bridge of your nose.",
     pointInstruction: "Apply firm, steady pressure. Close your eyes. Hold.",
     holdObservation: "Notice if the pressure creates a release or more resistance. Either is information.",
@@ -38,16 +38,16 @@ const AREAS = [
   {
     name: "Shoulders & Neck",
     prompt: "Notice if your shoulders are raised. Let them drop completely.",
-    pointName: "GB21 \u2014 Shoulder Well",
+    pointName: "GB21 — Shoulder Well",
     pointLocation: "Find the highest point of your shoulder muscle, halfway between your neck and the edge of your shoulder.",
-    pointInstruction: "Press firmly with your thumb or two fingers. You may feel a tender ache \u2014 that's the right spot. Hold.",
+    pointInstruction: "Press firmly with your thumb or two fingers. You may feel a tender ache — that's the right spot. Hold.",
     holdObservation: "Feel the weight of your arms. Notice if your neck wants to follow and soften.",
     holdSeconds: 45,
   },
   {
     name: "Chest & Breath",
     prompt: "Is your breath shallow? Take one slow, full breath down to your belly.",
-    pointName: "CV17 \u2014 Center of the Breastbone",
+    pointName: "CV17 — Center of the Breastbone",
     pointLocation: "Find the center of your breastbone, level with your heart. Place your flat palm here.",
     pointInstruction: "Apply firm, steady pressure with your palm. Breathe into it. Hold.",
     holdObservation: "Notice your breath without directing it. Is it expanding into the pressure or pulling away?",
@@ -56,25 +56,25 @@ const AREAS = [
   {
     name: "Hands & Arms",
     prompt: "Are your hands gripping anything? Open them fully. Let your arms go heavy.",
-    pointName: "LI4 \u2014 Union Valley",
+    pointName: "LI4 — Union Valley",
     pointLocation: "Find the webbing between your thumb and index finger. Pinch the highest point of the muscle there.",
-    pointInstruction: "Squeeze firmly \u2014 this point is often tender. Switch hands halfway. Hold.",
+    pointInstruction: "Squeeze firmly — this point is often tender. Switch hands halfway. Hold.",
     holdObservation: "Notice if the tenderness shifts or spreads. Stay with it.",
     holdSeconds: 45,
   },
   {
     name: "Gut & Core",
     prompt: "Scan your stomach and core. Notice tightness without trying to fix it.",
-    pointName: "PC6 \u2014 Inner Wrist",
+    pointName: "PC6 — Inner Wrist",
     pointLocation: "Turn your wrist palm-up. Measure three finger-widths down from your wrist crease, between the two tendons.",
     pointInstruction: "Press firmly with your thumb. Switch wrists halfway. Hold.",
-    holdObservation: "Notice what your gut is doing \u2014 gripping, fluttering, or still. You don't need to interpret it yet.",
+    holdObservation: "Notice what your gut is doing — gripping, fluttering, or still. You don't need to interpret it yet.",
     holdSeconds: 60,
   },
   {
     name: "Legs & Feet",
     prompt: "Feel the full weight of your legs. Press your feet flat into the floor.",
-    pointName: "ST36 \u2014 Below the Knee",
+    pointName: "ST36 — Below the Knee",
     pointLocation: "Find the outer edge of your kneecap, then measure four finger-widths straight down your shin.",
     pointInstruction: "Press firmly into the muscle beside the bone. Switch legs halfway. Hold.",
     holdObservation: "Feel the floor beneath you. Notice if the weight of your body starts to settle.",
@@ -152,17 +152,17 @@ export default function BodyScan({ onExit }) {
     return (
       <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
         <article className="sf-fade-enter" style={{ maxWidth: 560 }}>
-          <button type="button" onClick={leaveWithCredit} aria-label="Finish here with credit" style={BACK}>\u2190 finish here</button>
+          <button type="button" onClick={leaveWithCredit} aria-label="Finish here with credit" style={BACK}>← finish here</button>
           <EditorialBlock
             label="Body Scan"
             headline="Read the hardware, area by area"
             headlineSize="md"
-            body="Six areas, one at a time. Each gets your full attention, a firm-pressure anchor to hold it there, and a timed hold. Nothing to fix \u2014 the practice is precise attention on what the body is actually doing."
+            body="Six areas, one at a time. Each gets your full attention, a firm-pressure anchor to hold it there, and a timed hold. Nothing to fix — the practice is precise attention on what the body is actually doing."
             rule
           />
           <p style={NORM}>
             About {Math.round(AREAS.reduce((a, x) => a + x.holdSeconds, 0) * mult.current / 60)} minutes at your pace.
-            The pressure is an anchor for the attention \u2014 firm, never painful.
+            The pressure is an anchor for the attention — firm, never painful.
           </p>
           <Button variant="primary" onClick={() => setPhase("area")}>Begin the scan</Button>
         </article>
@@ -180,8 +180,8 @@ export default function BodyScan({ onExit }) {
               amount is a real scan. No all-or-nothing in a self-mastery app. */}
           <p style={Q}>{
             leftEarly
-              ? `${idx + 1} ${idx === 0 ? "area" : "areas"}, read. That's a real scan \u2014 you checked in with your body and that counts. Whatever you found is the day's actual state \u2014 now you're working from`
-              : "Six areas, read. Whatever you found is the day's actual state \u2014 now you're working from"
+              ? `${idx + 1} ${idx === 0 ? "area" : "areas"}, read. That's a real scan — you checked in with your body and that counts. Whatever you found is the day's actual state — now you're working from`
+              : "Six areas, read. Whatever you found is the day's actual state — now you're working from"
           } the real reading, not a guess.</p>
           <Button variant="primary" onClick={onExit}>Done</Button>
         </article>
@@ -193,7 +193,7 @@ export default function BodyScan({ onExit }) {
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
       <article className="sf-fade-enter" key={`${idx}-${phase}`} style={{ maxWidth: 560 }}>
-        <MonoLabel size="xs" tone="faint">{`${idx + 1} of ${AREAS.length} \u00b7 ${area.name}`}</MonoLabel>
+        <MonoLabel size="xs" tone="faint">{`${idx + 1} of ${AREAS.length} · ${area.name}`}</MonoLabel>
         {phase === "area" ? (
           <>
             <p style={Q}>{area.prompt}</p>
@@ -201,7 +201,7 @@ export default function BodyScan({ onExit }) {
             <p style={NORM}>{area.pointLocation}</p>
             <p style={NORM}>{area.pointInstruction}</p>
             <div style={{ display: "flex", gap: "var(--sf-space-12)", alignItems: "center" }}>
-              <Button variant="primary" onClick={startHold}>{`Hold \u00b7 ${holdFor}s`}</Button>
+              <Button variant="primary" onClick={startHold}>{`Hold · ${holdFor}s`}</Button>
               <button type="button" className="sf-link-quiet" onClick={skipArea}>skip this area</button>
             </div>
           </>
@@ -209,7 +209,7 @@ export default function BodyScan({ onExit }) {
           <>
             <p style={COUNT} aria-live="polite">{remaining}</p>
             <p style={Q}>{area.holdObservation}</p>
-            <button type="button" className="sf-link-quiet" onClick={skipArea}>enough \u2014 next area</button>
+            <button type="button" className="sf-link-quiet" onClick={skipArea}>enough — next area</button>
           </>
         )}
       </article>
