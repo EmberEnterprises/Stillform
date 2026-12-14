@@ -222,10 +222,6 @@ export default function SmartScreen({ onEnterPractice, onNoteForEvent = null, on
     try { window.plausible?.("Step Out Completed"); } catch { /* non-fatal */ }
   };
 
-  const handleBegin = () => {
-    if (typeof onBeginSession === "function") onBeginSession();
-  };
-
   return (
     <main className="sf-page sf-page--hero">
       <article className="sf-fade-enter" style={{ width: "100%" }}>
@@ -280,7 +276,7 @@ export default function SmartScreen({ onEnterPractice, onNoteForEvent = null, on
         {/* The Concierge room (Arlin's design): the quiet standing door. */}
         {typeof onOpenConcierge === "function" && (
           <button type="button" className="sf-link-quiet" onClick={onOpenConcierge} aria-label="Open the concierge" style={{ margin: "var(--sf-space-8) 0" }}>
-            The concierge {"\u203a"}
+            The concierge {"›"}
           </button>
         )}
 
