@@ -9,6 +9,15 @@ import { getSignalLog } from "../lib/signalLog.js";
  * their named states, their words, grouped by day, newest first. Nothing
  * derived, nothing judged — the raw record, theirs. Honest-empty when new.
  */
+/** "2026-12-21" (signal-log day key, 1-based month) → "Dec 21", like every other screen. */
+function dayLabel(key) {
+  const m = String(key).match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (!m) return key;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  const sameYear = d.getFullYear() === new Date().getFullYear();
+  return d.toLocaleDateString(undefined, sameYear ? { month: "short", day: "numeric" } : { month: "short", day: "numeric", year: "numeric" });
+}
+
 export default function NamingLedger({ onExit }) {
   let entries = [];
   try { entries = getSignalLog().entries || []; } catch { entries = []; }
@@ -37,7 +46,7 @@ export default function NamingLedger({ onExit }) {
         <div style={{ marginTop: "var(--sf-space-24)" }}>
           {[...byDay.entries()].map(([day, list]) => (
             <section key={day} style={{ marginBottom: "var(--sf-space-24)" }}>
-              <MonoLabel size="xs" tone="faint">{day}</MonoLabel>
+              <MonoLabel size="xs" tone="faint">{dayLabel(day)}</MonoLabel>
               {list.map((e) => (
                 <p key={e.id} style={LINE}>
                   {e.chip ? e.chip : null}

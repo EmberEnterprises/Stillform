@@ -21,7 +21,7 @@ const COPY = {
     kicker: "A first",
     line: (
       <>
-        The record found something, and you confirmed it: <em>{m.label}</em>. Not a guess — arithmetic
+        The record found something, and you confirmed it: <em>{String(m.label || "").replace(/[.\s]+$/, "")}</em>. Not a guess — arithmetic
         on your own logged history, standing only because you said it lands. This is the practice
         starting to know you in your own words.
       </>

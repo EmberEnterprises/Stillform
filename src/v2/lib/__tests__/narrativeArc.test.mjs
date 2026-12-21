@@ -33,7 +33,10 @@ const seedPE = (texts) => mem.set("stillform_prediction_errors", JSON.stringify(
   ok("beat carries takeaway + mode", a.beats[0].mode === "calm" && typeof a.beats[0].takeaway === "string");
   ok("threads = confirmed labels", a.threads.length === 1 && a.threads[0].includes("tired"));
   ok("turningPoints = prediction-error texts", a.turningPoints.length === 1 && a.turningPoints[0].text.includes("braced"));
-  ok("span computed", a.span.beatCount === 3 && a.span.firstDate === "2026-6-1" && a.span.lastDate === "2026-6-3");
+  // Session day keys are written with a zero-based month (sessions.js), so the
+  // key "2026-6-1" is July 1. The arc must hand the screen real calendar dates.
+  ok("span computed", a.span.firstDate === "2026-7-1" && a.span.lastDate === "2026-7-3" && a.span.beatCount === 3);
+  ok("beat carries a real calendar date", a.beats[0].dateKey === "2026-7-1");
 }
 
 // 3) sessions without a takeaway are excluded from beats

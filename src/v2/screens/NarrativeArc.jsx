@@ -86,7 +86,7 @@ export default function NarrativeArc({ onExit }) {
               <ul style={{ margin: "0.4rem 0 0", paddingLeft: "1.1rem" }}>
                 {arc.turningPoints.map((t, i) => (
                   <li key={i} style={{ margin: "0.25rem 0", opacity: 0.85 }}>
-                    {t}
+                    {typeof t === "string" ? t : t?.text}
                   </li>
                 ))}
               </ul>

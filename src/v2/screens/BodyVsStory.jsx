@@ -116,7 +116,14 @@ export default function BodyVsStory({ onExit }) {
 /** Short relative day label from a dateKey (YYYY-MM-DD), falling back to ISO. */
 function relTime(dateKey, iso) {
   try {
-    const d = dateKey ? new Date(dateKey + "T00:00:00") : iso ? new Date(iso) : null;
+    // The signal log's day key is unpadded ("2026-12-9"), which is not a valid
+    // ISO date — some rows showed no date at all. Prefer the real timestamp,
+    // and read the key by its parts.
+    let d = iso ? new Date(iso) : null;
+    if ((!d || isNaN(d.getTime())) && dateKey) {
+      const m = String(dateKey).match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+      d = m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+    }
     if (!d || isNaN(d.getTime())) return "";
     const today = new Date();
     const ms = new Date(today.toDateString()).getTime() - new Date(d.toDateString()).getTime();

@@ -36,11 +36,26 @@ function sessionTime(s) {
     const t = Date.parse(s.savedAt);
     if (!Number.isNaN(t)) return t;
   }
+  // Sessions carry `timestamp` (ISO). 2026-12-21: this used to skip it and
+  // fall straight to the day key.
+  if (s && typeof s.timestamp === "string") {
+    const t = Date.parse(s.timestamp);
+    if (!Number.isNaN(t)) return t;
+  }
   if (s && typeof s.dateKey === "string") {
+    // A session's day key is written with a ZERO-based month (sessions.js
+    // todayKey: getMonth()), so it is not a calendar date — do not subtract 1.
     const m = s.dateKey.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-    if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+    if (m) return new Date(+m[1], +m[2], +m[3]).getTime();
   }
   return null;
+}
+
+/** A real calendar day key ("YYYY-M-D", 1-based month) for display. */
+function calendarKey(t) {
+  if (t == null) return null;
+  const d = new Date(t);
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 }
 
 /**
@@ -64,8 +79,10 @@ export function assembleNarrativeArc(opts = {}) {
     .map((s) => ({ s, t: sessionTime(s) }))
     .filter((x) => x.s && typeof x.s.takeaway === "string" && x.s.takeaway.trim())
     .sort((a, b) => (a.t ?? 0) - (b.t ?? 0))
-    .map(({ s }) => ({
-      dateKey: typeof s.dateKey === "string" ? s.dateKey : null,
+    .map(({ s, t }) => ({
+      // Calendar date for display. Your arc showed every date one month early
+      // (Dec 21 as "Nov 21") because it read the zero-based session key as a date.
+      dateKey: calendarKey(t),
       precisionName: typeof s.precisionName === "string" ? s.precisionName : "",
       takeaway: s.takeaway.trim(),
       mode: typeof s.mode === "string" ? s.mode : null,

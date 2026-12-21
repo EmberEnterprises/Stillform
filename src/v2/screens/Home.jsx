@@ -33,7 +33,7 @@ export default function Home({ onEnterPractice, onNavigate }) {
       <div className="sf-home-aura" aria-hidden="true" />
       <div className="sf-home-grain" aria-hidden="true" />
 
-      <AppHeader onSignIn={() => nav("paywall")} />
+      <AppHeader onSignIn={() => nav("paywall")} onCrisis={() => nav("crisis-resources")} />
 
       <SmartScreen onEnterPractice={onEnterPractice} onNoteForEvent={() => nav("note-compose")} onOpenRoadmap={() => nav("roadmap")} onOpenProgress={() => nav("progress")} onOpenLearn={() => nav("library-learn")} onOpenPreEventBrief={() => nav("pre-event-brief")} onOpenConcierge={() => nav("concierge")} />
 

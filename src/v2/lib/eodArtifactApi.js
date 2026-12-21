@@ -58,18 +58,27 @@ export function gatherEodArtifactInputs(closePayload = {}) {
     return c && typeof c.mood === "string" ? c.mood : "";
   }, "");
 
+  // 2026-12-21 audit: this compared a 1-based-month key against the session
+  // record's 0-based-month key, so it NEVER matched — the evening artifact was
+  // told "0 sessions today, no feel-states" every day. Match on the session's
+  // own timestamp (same local day) instead; the key stays as a fallback.
   const todayKey = sessionDateKey();
-  const sessionsToday = safe(
-    () => getSessions().filter((s) => s && s.dateKey === todayKey).length,
-    0
-  );
+  const todayStr = new Date().toDateString();
+  const isToday = (s) => {
+    if (!s) return false;
+    const t = typeof s.timestamp === "string" ? Date.parse(s.timestamp) : NaN;
+    if (!Number.isNaN(t)) return new Date(t).toDateString() === todayStr;
+    return s.dateKey === todayKey;
+  };
+  const sessionsToday = safe(() => getSessions().filter(isToday).length, 0);
 
   // Feel-states named in today's sessions (the chips), de-duplicated.
   const feelStatesToday = safe(() => {
-    const today = getSessions().filter((s) => s && s.dateKey === todayKey);
+    const today = getSessions().filter(isToday);
     const set = new Set();
     today.forEach((s) => {
-      const chip = s && (s.chip || s.feelState || s.mood);
+      // The session record's field is selectedChip (sessions.js).
+      const chip = s && (s.selectedChip || s.chip || s.feelState || s.mood);
       if (chip && typeof chip === "string") set.add(chip);
     });
     return [...set].slice(0, 10);
