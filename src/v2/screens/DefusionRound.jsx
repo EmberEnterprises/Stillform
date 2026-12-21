@@ -51,7 +51,7 @@ export default function DefusionRound({ onExit }) {
 
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
-      <button type="button" onClick={onExit} aria-label="Back" style={backStyle}>
+      <button type="button" onClick={onExit} aria-label="Back" className="sf-back">
         ← back
       </button>
 
@@ -140,10 +140,6 @@ export default function DefusionRound({ onExit }) {
 }
 
 /* ── styles ── */
-const backStyle = {
-  background: "none", border: "none", color: "var(--sf-text-quiet)",
-  fontSize: "0.85rem", cursor: "pointer", padding: "0 0 var(--sf-space-16, 16px)",
-};
 const inputStyle = {
   width: "100%", margin: "0.75rem 0 0.5rem", padding: "0.75rem", borderRadius: "8px",
   border: "1px solid var(--sf-border-hairline)", background: "var(--sf-ground-elev)",

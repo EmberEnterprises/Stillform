@@ -46,9 +46,9 @@ export default function Roadmap({ onExit }) {
   const graduations = baseline?.history?.length || 0;
 
   return (
-    <div style={WRAP}>
-      <button type="button" onClick={onExit} style={BACK_BTN} aria-label="Back to home">
-        ← Back
+    <div className="sf-page" style={{ paddingTop: "var(--sf-space-32)", minHeight: "100dvh" }}>
+      <button type="button" onClick={onExit} className="sf-back" aria-label="Back to home">
+        ← back
       </button>
 
       <header style={{ marginBottom: "var(--sf-space-24)" }}>
@@ -134,32 +134,13 @@ export default function Roadmap({ onExit }) {
 
 /* ---- styles ---- */
 
-const WRAP = {
-  minHeight: "100dvh",
-  padding:
-    "calc(var(--sf-safe-top) + var(--sf-space-24)) var(--sf-space-24) calc(var(--sf-safe-bottom) + var(--sf-space-32))",
-  maxWidth: "520px",
-  margin: "0 auto",
-};
 
-const BACK_BTN = {
-  background: "transparent",
-  border: "none",
-  color: "var(--sf-text-quiet)",
-  fontFamily: "var(--sf-font-mono)",
-  fontSize: "13px",
-  letterSpacing: "0.08em",
-  padding: "12px 0",
-  marginBottom: "var(--sf-space-8)",
-  cursor: "pointer",
-  WebkitTapHighlightColor: "transparent",
-};
 
 const H1 = {
-  margin: "var(--sf-space-12) 0 0",
+  margin: "6px 0 0",
   color: "var(--sf-text-primary)",
   fontFamily: "var(--sf-font-serif)",
-  fontSize: "var(--sf-text-display-sm, 28px)",
+  fontSize: "var(--sf-text-display-md, 28px)",
   lineHeight: 1.2,
   fontWeight: 300,
 };

@@ -69,8 +69,8 @@ export default function ConciergeSetup({ onExit, onOpenFAQ }) {
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
       {typeof onExit === "function" && (
-        <button type="button" onClick={onExit} aria-label="Back" className="sf-link-quiet" style={{ marginBottom: "var(--sf-space-16)" }}>
-          ‹ Back
+        <button type="button" onClick={onExit} aria-label="Back" className="sf-back">
+          ← back
         </button>
       )}
 

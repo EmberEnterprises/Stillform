@@ -84,7 +84,7 @@ export default function AffectLabelingRound({ onExit }) {
 
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
-      <button type="button" onClick={onExit} aria-label="Back" style={backStyle}>
+      <button type="button" onClick={onExit} aria-label="Back" className="sf-back">
         ← back
       </button>
 
@@ -166,10 +166,6 @@ export default function AffectLabelingRound({ onExit }) {
 }
 
 /* ── styles (mirror/ThoughtRecord idiom) ── */
-const backStyle = {
-  background: "none", border: "none", color: "var(--sf-text-quiet)",
-  fontSize: "0.85rem", cursor: "pointer", padding: "0 0 var(--sf-space-16, 16px)",
-};
 const chipWrapStyle = { display: "flex", flexWrap: "wrap", gap: "0.5rem", margin: "1rem 0" };
 const chipStyle = {
   padding: "0.55rem 0.95rem", borderRadius: "999px",
