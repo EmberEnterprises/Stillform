@@ -87,12 +87,7 @@ export default function MyProgress({ onExit, onNavigate }) {
         type="button"
         onClick={onExit}
         aria-label="Back to home"
-        style={{
-          background: "transparent", border: "none", color: "var(--sf-text-faint)",
-          fontFamily: "var(--sf-font-mono)", fontSize: "11px", letterSpacing: "0.14em",
-          textTransform: "uppercase", cursor: "pointer", padding: "8px 0",
-          marginBottom: "var(--sf-space-24)", WebkitTapHighlightColor: "transparent",
-        }}
+        className="sf-back"
       >
         ← back
       </button>
@@ -200,7 +195,7 @@ export default function MyProgress({ onExit, onNavigate }) {
           })()}
           <ProgressEntry mark="19" title="Practice Evidence" description="Short exercises on the functions the practice trains — measured over time, against your own past, as honest evidence it's working." onTap={() => handleNavigate("practice-evidence")} />
           <ProgressEntry mark="13" title="Growth mirror" description="The four capacities Stillform trains — Sense, Settle, Seeing yourself, Seeing others — reflected back as you do the work." onTap={() => handleNavigate("capacities-mirror")} />
-          <ProgressEntry mark="15" title="What Didn't Come True" description="What you were sure would go wrong that didn't — the disconfirmations your mind otherwise forgets to count." onTap={() => handleNavigate("prediction-mirror")} />
+          <ProgressEntry mark="15" title="What didn't come true" description="What you were sure would go wrong that didn't — the disconfirmations your mind otherwise forgets to count." onTap={() => handleNavigate("prediction-mirror")} />
           <ProgressEntry mark="18" title="Your Arc" description="The through-line of your practice — your own named moments, in order, with the patterns that recur and the predictions that didn't come true." onTap={() => handleNavigate("narrative-arc")} />
         </StateRow>
 
@@ -214,7 +209,7 @@ export default function MyProgress({ onExit, onNavigate }) {
           onToggle={toggle}
         >
           {status?.unresolved?.count ? null : <p className="sf-sec-lead">Nothing waiting on you.</p>}
-          <ProgressEntry mark="16" title="What You Bet On" description={status?.unresolved?.bets ? `${status.unresolved.bets} ${status.unresolved.bets === 1 ? "bet" : "bets"} still open — what you were sure of, waiting for what actually happened.` : "What you were sure of, next to what actually happened. The gap is the data."} onTap={() => handleNavigate("what-you-bet-on")} />
+          <ProgressEntry mark="16" title="What you bet on" description={status?.unresolved?.bets ? `${status.unresolved.bets} ${status.unresolved.bets === 1 ? "bet" : "bets"} still open — what you were sure of, waiting for what actually happened.` : "What you were sure of, next to what actually happened. The gap is the data."} onTap={() => handleNavigate("what-you-bet-on")} />
           <ProgressEntry mark="17" title="Thought Record" description="Take one thought, rate how much you believe it, look at the evidence, then re-rate. The drop is the work." onTap={() => handleNavigate("thought-record")} />
           {getPendingProposals().length > 0 ? (
             <section style={{ marginTop: "var(--sf-space-16)" }} aria-label="Proposed updates">
