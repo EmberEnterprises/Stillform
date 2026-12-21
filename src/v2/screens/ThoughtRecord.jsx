@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Button from "../components/Button.jsx";
 import EditorialBlock from "../components/EditorialBlock.jsx";
 import MonoLabel from "../components/MonoLabel.jsx";
 import { recordBeliefRating } from "../lib/beliefRating.js";
@@ -63,7 +64,7 @@ export default function ThoughtRecord({ onExit }) {
 
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
-      <button type="button" onClick={onExit} aria-label="Back to My Progress" style={backStyle}>
+      <button type="button" onClick={onExit} aria-label="Back to My Progress" className="sf-back">
         ← back
       </button>
 
@@ -76,16 +77,14 @@ export default function ThoughtRecord({ onExit }) {
             onChange={(e) => setThought(e.target.value)}
             placeholder="e.g. they're done with me"
             rows={3}
-            style={inputStyle}
+            className="sf-textarea"
           />
-          <button
-            type="button"
+          <Button variant="primary"
             onClick={() => advance("before")}
             disabled={!thought.trim()}
-            style={ctaStyle(!thought.trim())}
           >
             Continue
-          </button>
+          </Button>
         </EditorialBlock>
       )}
 
@@ -94,9 +93,9 @@ export default function ThoughtRecord({ onExit }) {
         <EditorialBlock label="Thought record" headline="How much do you believe it — right now?">
           <MonoLabel>before you examine anything. just the gut number.</MonoLabel>
           <BeliefSlider value={before} onChange={setBefore} />
-          <button type="button" onClick={() => advance("examine")} style={ctaStyle(false)}>
+          <Button variant="primary" onClick={() => advance("examine")}>
             Continue
-          </button>
+          </Button>
         </EditorialBlock>
       )}
 
@@ -112,20 +111,18 @@ export default function ThoughtRecord({ onExit }) {
             onChange={(e) => setEvidence(e.target.value)}
             placeholder="what the record actually shows…"
             rows={5}
-            style={inputStyle}
+            className="sf-textarea"
           />
 
           {/* the other read — optional devil's-advocate offer. yours to aim, not a verdict. */}
           <div style={{ margin: "0.25rem 0 1rem" }}>
             {!orResult && (
-              <button
-                type="button"
+              <Button variant="secondary"
                 onClick={requestOtherRead}
                 disabled={orLoading || !thought.trim()}
-                style={ghostBtn(orLoading || !thought.trim())}
               >
                 {orLoading ? "thinking…" : "Show me the strongest case for the other read"}
-              </button>
+              </Button>
             )}
 
             {orResult && orResult.error && <p style={orNoteStyle}>{orResult.error}</p>}
@@ -147,9 +144,9 @@ export default function ThoughtRecord({ onExit }) {
             )}
           </div>
 
-          <button type="button" onClick={() => advance("after")} style={ctaStyle(false)}>
+          <Button variant="primary" onClick={() => advance("after")}>
             Continue
-          </button>
+          </Button>
         </EditorialBlock>
       )}
 
@@ -161,9 +158,9 @@ export default function ThoughtRecord({ onExit }) {
             <MonoLabel>“{thought}”</MonoLabel>
           </div>
           <BeliefSlider value={after} onChange={setAfter} />
-          <button type="button" onClick={finish} style={ctaStyle(false)}>
+          <Button variant="primary" onClick={finish}>
             See it
-          </button>
+          </Button>
         </EditorialBlock>
       )}
 
@@ -177,9 +174,9 @@ export default function ThoughtRecord({ onExit }) {
             <span style={{ opacity: 0.6, fontSize: "0.85rem" }}>belief %</span>
           </div>
           <MonoLabel>{resultLine(delta)}</MonoLabel>
-          <button type="button" onClick={onExit} style={ctaStyle(false)}>
+          <Button variant="primary" onClick={onExit}>
             Done
-          </button>
+          </Button>
         </EditorialBlock>
       )}
     </main>
@@ -224,43 +221,13 @@ function BeliefSlider({ value, onChange }) {
 }
 
 /* ── styles (idiom: PredictionErrorMirror back button + sf vars) ── */
-const backStyle = {
-  background: "none",
-  border: "none",
-  color: "var(--sf-text-quiet)",
-  fontSize: "0.85rem",
-  cursor: "pointer",
-  padding: "0 0 var(--sf-space-16, 16px)",
-};
-const inputStyle = {
-  width: "100%",
-  margin: "0.75rem 0 1rem",
-  padding: "0.75rem",
-  borderRadius: "8px",
-  border: "1px solid var(--sf-border-hairline)",
-  background: "var(--sf-ground-elev)",
-  color: "var(--sf-text-primary)",
-  font: "inherit",
-  resize: "vertical",
-};
-const numStyle = { fontSize: "2rem", fontWeight: 700, fontVariantNumeric: "tabular-nums" };
-const ghostBtn = (disabled) => ({
-  width: "100%",
-  padding: "0.7rem",
-  borderRadius: "10px",
-  border: "1px solid var(--sf-border-hairline)",
-  background: "transparent",
-  color: disabled ? "var(--sf-text-quiet)" : "var(--sf-text-primary)",
-  font: "inherit",
-  fontSize: "0.9rem",
-  cursor: disabled ? "default" : "pointer",
-});
+const numStyle = { fontSize: "2rem", fontWeight: 300, fontFamily: "var(--sf-font-serif)", fontVariantNumeric: "tabular-nums" };
 const orCardStyle = {
   marginTop: "0.5rem",
   padding: "0.9rem 1rem",
   borderRadius: "10px",
   border: "1px solid var(--sf-border-hairline)",
-  background: "var(--sf-ground-elev-2))",
+  background: "var(--sf-ground-elev)",
 };
 const orTextStyle = {
   margin: "0.4rem 0 0",
@@ -274,14 +241,3 @@ const orNoteStyle = {
   lineHeight: 1.5,
   color: "var(--sf-text-quiet)",
 };
-const ctaStyle = (disabled) => ({
-  width: "100%",
-  padding: "0.85rem",
-  borderRadius: "10px",
-  border: "none",
-  background: disabled ? "var(--sf-border-hairline)" : "var(--sf-text-primary)",
-  color: disabled ? "var(--sf-text-quiet)" : "var(--sf-ground-elev)",
-  font: "inherit",
-  fontWeight: 300,
-  cursor: disabled ? "default" : "pointer",
-});

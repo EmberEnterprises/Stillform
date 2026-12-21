@@ -117,7 +117,7 @@ export default function CrisisResources({ onExit }) {
       <div className="sf-home-aura" aria-hidden="true" />
       <div className="sf-home-grain" aria-hidden="true" />
       <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)", position: "relative", zIndex: 1 }}>
-        <button type="button" onClick={onExit} style={BACK_BTN} aria-label="Back to home">
+        <button type="button" onClick={onExit} className="sf-back" aria-label="Back to home">
           ← back
         </button>
 
@@ -168,12 +168,6 @@ export default function CrisisResources({ onExit }) {
   );
 }
 
-const BACK_BTN = {
-  background: "transparent", border: "none", color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)", fontSize: "11px", letterSpacing: "0.14em",
-  textTransform: "uppercase", cursor: "pointer", padding: "8px 0",
-  marginBottom: "var(--sf-space-24)", WebkitTapHighlightColor: "transparent",
-};
 const H1 = {
   fontFamily: "var(--sf-font-serif)", fontSize: "var(--sf-text-display-md)", fontWeight: 300,
   lineHeight: 1.15, color: "var(--sf-text-cream)", margin: "var(--sf-space-8) 0 var(--sf-space-12)",

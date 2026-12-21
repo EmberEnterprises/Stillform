@@ -102,6 +102,7 @@ export default function NoteCompose({ onExit, event = null, promiseMode = false 
 
   return (
     <main className="sf-page sf-page--hero">
+      <button type="button" onClick={onExit} aria-label="Back" className="sf-back">← back</button>
       <div className="sf-fade-enter">
         <EditorialBlock
           label={promiseMode ? "Hold this for a day" : "A note to future you"}
