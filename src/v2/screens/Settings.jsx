@@ -107,7 +107,7 @@ export default function Settings({ onExit, onNavigate }) {
       <div className="sf-home-aura" aria-hidden="true" />
       <div className="sf-home-grain" aria-hidden="true" />
       <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)", position: "relative", zIndex: 1 }}>
-      <button type="button" onClick={onExit} aria-label="Back to home" style={BACK_BTN}>
+      <button type="button" onClick={onExit} aria-label="Back to home" className="sf-back">
         ← back
       </button>
 
@@ -549,19 +549,6 @@ function readDeviceSummary() {
   return { sessions, items };
 }
 
-const BACK_BTN = {
-  background: "transparent",
-  border: "none",
-  color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)",
-  fontSize: "11px",
-  letterSpacing: "0.14em",
-  textTransform: "uppercase",
-  cursor: "pointer",
-  padding: "8px 0",
-  marginBottom: "var(--sf-space-24)",
-  WebkitTapHighlightColor: "transparent",
-};
 
 
 const INPUT = {
