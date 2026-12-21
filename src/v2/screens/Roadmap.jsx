@@ -137,7 +137,7 @@ export default function Roadmap({ onExit }) {
 const WRAP = {
   minHeight: "100dvh",
   padding:
-    "calc(env(safe-area-inset-top, 0px) + var(--sf-space-24)) var(--sf-space-24) calc(env(safe-area-inset-bottom, 0px) + var(--sf-space-32))",
+    "calc(var(--sf-safe-top) + var(--sf-space-24)) var(--sf-space-24) calc(var(--sf-safe-bottom) + var(--sf-space-32))",
   maxWidth: "520px",
   margin: "0 auto",
 };

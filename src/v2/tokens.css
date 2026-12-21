@@ -272,27 +272,47 @@ body:has(.sf-v2) {
  * major content blocks, 48-64px top breathing room.
  * ------------------------------------------------------------------ */
 
+:root {
+  /* Safe-area insets (2026-12-21, first native run on a Samsung): on Android
+     15+ the app draws edge-to-edge and env(safe-area-inset-*) stays 0 in the
+     WebView — the top bar sat under the clock and battery. Capacitor 8 injects
+     --safe-area-inset-* on <html> instead, so every surface reads THESE tokens:
+     Capacitor's value first, the browser's env() second, 0 on desktop. */
+  --sf-safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sf-safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --sf-safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --sf-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}
+
 .sf-page {
   /* Safe-area insets (2026-07-15): with viewport-fit=cover, notches/punch-holes
      and the gesture bar are respected on every screen at once — content never
-     hides under system chrome. env() resolves to 0 on non-notched devices, so
-     this is inert on desktop/older phones. */
+     hides under system chrome. The tokens resolve to 0 on desktop/older phones,
+     so this is inert there. */
   padding:
-    calc(var(--sf-space-48) + env(safe-area-inset-top, 0px))
-    calc(var(--sf-space-24) + env(safe-area-inset-right, 0px))
-    calc(var(--sf-space-80) + env(safe-area-inset-bottom, 0px))
-    calc(var(--sf-space-24) + env(safe-area-inset-left, 0px));
+    calc(var(--sf-space-48) + var(--sf-page-safe-top, var(--sf-safe-top)))
+    calc(var(--sf-space-24) + var(--sf-safe-right))
+    calc(var(--sf-space-80) + var(--sf-safe-bottom))
+    calc(var(--sf-space-24) + var(--sf-safe-left));
   max-width: 640px;
   margin: 0 auto;
   position: relative; /* anchor for the spine back affordance */
 }
 
+/* When the app header is on screen it already carries the top inset, so the
+   page below it must not add it again (it would open a status-bar-sized gap
+   under the wordmark). Headerless surfaces (spine, onboarding) keep theirs. */
+.sf-app-header ~ .sf-page,
+.sf-app-header ~ * .sf-page {
+  --sf-page-safe-top: 0px;
+}
+
 .sf-page--hero {
   /* Surfaces that lead with a hero get extra top breathing room */
-  padding-top: var(--sf-space-64);
+  padding-top: calc(var(--sf-space-64) + var(--sf-page-safe-top, var(--sf-safe-top)));
   /* Clear the fixed Quick Breathe valve (bottom-right, ~44px + 16px inset)
      so practice content never sits underneath it. June 15 craft fix. */
-  padding-bottom: calc(var(--sf-space-80) + var(--sf-space-48) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(var(--sf-space-80) + var(--sf-space-48) + var(--sf-safe-bottom));
 }
 
 .sf-stack-paragraph > * + * {

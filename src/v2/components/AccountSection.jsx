@@ -14,7 +14,7 @@ import { saveBackup, listBackups, fetchBackup, applyRestore, deviceHasPracticeDa
  * in or signing up lands you where access + subscription are handled — one
  * place, no Settings redundancy. Auth + backup logic is unchanged.
  */
-export default function AccountSection({ onSubscribed } = {}) {
+export default function AccountSection({ onSubscribed, onAuthChange } = {}) {
   const [auth, setAuth] = useState(() => getAuthState());
   const [step, setStep] = useState("idle"); // idle | email | code | working
   const [email, setEmail] = useState("");
@@ -43,6 +43,7 @@ export default function AccountSection({ onSubscribed } = {}) {
     setBusy(false);
     if (r.ok) {
       setAuth(getAuthState()); setStep("idle"); setCode("");
+      try { onAuthChange?.(getAuthState()); } catch { /* fine */ }
       setNote("Signed in. Backing up…");
       linkInstallToAccount().catch(() => { /* soft — A5 */ });
       const b = await saveBackup();
@@ -102,6 +103,7 @@ export default function AccountSection({ onSubscribed } = {}) {
     await signOut();
     setBusy(false);
     setAuth(getAuthState()); setBackups(null); setStep("idle");
+    try { onAuthChange?.(getAuthState()); } catch { /* fine */ }
     setNote("Signed out. Your data stays on this device.");
   };
 
@@ -112,8 +114,8 @@ export default function AccountSection({ onSubscribed } = {}) {
       {!auth.signedIn ? (
         <>
           <p style={FAINT}>
-            An account does one thing: backs your practice up and lets you
-            restore it on another device. Nothing else needs it.
+            An account backs your practice up, restores it on another device,
+            and carries your subscription with it. Nothing else needs it.
           </p>
           {step === "idle" && (
             <Button variant="secondary" onClick={() => setStep("email")}>Log in or sign up with email</Button>

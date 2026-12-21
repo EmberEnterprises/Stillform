@@ -112,7 +112,7 @@ const SHEET = {
   border: "0.5px solid var(--sf-border-emphasis, rgba(255,255,255,0.10))",
   borderRadius: "16px 16px 0 0",
   padding: "var(--sf-space-24)",
-  paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + var(--sf-space-24))",
+  paddingBottom: "calc(var(--sf-safe-bottom) + var(--sf-space-24))",
 };
 
 const CLOSE_BTN = {

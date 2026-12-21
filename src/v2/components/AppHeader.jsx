@@ -40,13 +40,14 @@ export default function AppHeader({ onHome, onSignIn, onCrisis }) {
 
   return (
     <header
+      className="sf-app-header"
       style={{
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
         gap: "var(--sf-space-16)",
         padding:
-          "calc(var(--sf-space-24) + env(safe-area-inset-top, 0px)) calc(var(--sf-space-24) + env(safe-area-inset-right, 0px)) 0 calc(var(--sf-space-24) + env(safe-area-inset-left, 0px))",
+          "calc(var(--sf-space-24) + var(--sf-safe-top)) calc(var(--sf-space-24) + var(--sf-safe-right)) 0 calc(var(--sf-space-24) + var(--sf-safe-left))",
         maxWidth: "640px",
         margin: "0 auto",
       }}

@@ -5,7 +5,8 @@ import Button from "../components/Button.jsx";
 import HairlineDivider from "../components/HairlineDivider.jsx";
 import AccountSection from "../components/AccountSection.jsx";
 import { isNativeRuntime } from "../lib/apiBase.js";
-import { startCheckout } from "../lib/subscriptionApi.js";
+import { startCheckout, getCachedSubscription, refreshSubscriptionStatus } from "../lib/subscriptionApi.js";
+import { getAuthState } from "../lib/authApi.js";
 
 /**
  * Paywall — Phase 8b. The value-framing surface that was missing (UAT: a
@@ -57,6 +58,29 @@ const FREE_NOTE = {
   lineHeight: 1.5,
   color: "var(--sf-text-faint)",
   marginTop: "var(--sf-space-16)",
+};
+
+const BACK_BTN = {
+  background: "transparent",
+  border: "none",
+  color: "var(--sf-text-faint)",
+  fontFamily: "var(--sf-font-mono)",
+  fontSize: "11px",
+  letterSpacing: "0.14em",
+  textTransform: "uppercase",
+  cursor: "pointer",
+  padding: "8px 0",
+  marginBottom: "var(--sf-space-24)",
+  WebkitTapHighlightColor: "transparent",
+};
+
+const STATE_LINE = {
+  margin: 0,
+  fontFamily: "var(--sf-font-serif)",
+  fontWeight: 300,
+  fontSize: "17px",
+  lineHeight: 1.55,
+  color: "var(--sf-text-primary)",
 };
 
 const ERR = {
@@ -136,9 +160,67 @@ export default function Paywall({ onClose }) {
   // post-launch build and replaces this branch.
   const native = isNativeRuntime();
 
+  // 2026-12-21 (first native walk, Arlin): this screen said "Log in below" to
+  // a signed-in subscriber. It now reads the real state — who is signed in and
+  // whether their subscription was found — and says that, instead of pitching.
+  const [auth, setAuth] = useState(() => { try { return getAuthState(); } catch { return { signedIn: false, email: null }; } });
+  const [sub, setSub] = useState(() => { try { return getCachedSubscription(); } catch { return null; } });
+  const [checked, setChecked] = useState(false); // one status round-trip finished (ok or not)
+  const signedIn = !!auth?.signedIn;
+  const subscribed = !!(sub && sub.resolved && sub.isSubscribed);
+  const notSubscribed = !!(sub && sub.resolved && !sub.isSubscribed);
+
   useEffect(() => {
     try { window.plausible?.("Paywall Viewed"); } catch { /* non-fatal */ }
   }, []);
+
+  useEffect(() => {
+    if (!signedIn) return;
+    let cancelled = false;
+    setChecked(false);
+    refreshSubscriptionStatus()
+      .then((r) => { if (!cancelled) { setSub(r); setChecked(true); } })
+      .catch(() => { if (!cancelled) setChecked(true); });
+    return () => { cancelled = true; };
+  }, [signedIn]);
+
+  const onAuthChange = (next) => {
+    setAuth(next || { signedIn: false, email: null });
+    if (!next?.signedIn) { setSub(null); setChecked(false); }
+  };
+  const checkingLine = checked
+    ? `Signed in as ${auth.email}. Couldn't confirm your subscription just now — it re-checks every time the app opens.`
+    : `Signed in as ${auth.email}. Checking your subscription…`;
+
+  const back = (
+    <button type="button" onClick={onClose} aria-label="Back to home" style={BACK_BTN}>
+      ← back
+    </button>
+  );
+
+  // Signed in AND the subscription is confirmed: there is nothing to sell and
+  // nothing to log into. Say so in one breath and hand over the account tools.
+  if (signedIn && subscribed) {
+    return (
+      <main className="sf-page sf-page--hero">
+        {back}
+        <div className="sf-fade-enter">
+          <EditorialBlock
+            label="Your access"
+            headline="You're in."
+            headlineSize="lg"
+            body={`Signed in as ${auth.email}. Your subscription is active on this device, so the full practice is open — nothing else to set up here.`}
+          />
+        </div>
+        <div className="sf-fade-enter sf-fade-enter--delay-1" style={{ marginTop: "var(--sf-space-48)" }}>
+          <HairlineDivider />
+          <div style={{ marginTop: "var(--sf-space-24)" }}>
+            <AccountSection onAuthChange={onAuthChange} />
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   const handleStart = () => {
     setError("");
@@ -155,6 +237,7 @@ export default function Paywall({ onClose }) {
 
   return (
     <main className="sf-page sf-page--hero">
+      {back}
       <div className="sf-fade-enter">
         <EditorialBlock
           label="The practice"
@@ -178,8 +261,12 @@ export default function Paywall({ onClose }) {
 
       {native ? (
         <div className="sf-fade-enter sf-fade-enter--delay-2" style={{ marginTop: "var(--sf-space-48)" }}>
-          <p style={{ margin: 0, fontFamily: "var(--sf-font-serif)", fontWeight: 300, fontSize: "17px", lineHeight: 1.55, color: "var(--sf-text-primary)" }}>
-            Access is tied to your account. Log in below and, if your account has an active subscription, the practice opens here.
+          <p style={STATE_LINE}>
+            {!signedIn
+              ? "Access is tied to your account. Log in below and, if your account has an active subscription, the practice opens here."
+              : notSubscribed
+                ? `Signed in as ${auth.email}. There's no active subscription on this account yet. Subscriptions are set up on stillformapp.com; once one is on this email, the practice opens here.`
+                : checkingLine}
           </p>
           <div style={{ marginTop: "var(--sf-space-24)" }}>
             <button type="button" onClick={onClose} className="sf-link-quiet">Not now ›</button>
@@ -190,6 +277,13 @@ export default function Paywall({ onClose }) {
       {!native ? (
       <>
       <div className="sf-fade-enter sf-fade-enter--delay-2" style={{ marginTop: "var(--sf-space-48)" }}>
+        {signedIn ? (
+          <p style={{ ...STATE_LINE, marginBottom: "var(--sf-space-24)" }}>
+            {notSubscribed
+              ? `Signed in as ${auth.email}. There's no active subscription on this account yet — pick a plan and the practice opens.`
+              : checkingLine}
+          </p>
+        ) : null}
         <MonoLabel size="xs" tone="faint" style={{ display: "block", marginBottom: "var(--sf-space-16)" }}>
           Choose a plan
         </MonoLabel>
@@ -238,18 +332,24 @@ export default function Paywall({ onClose }) {
           signing up lands you in one place, not buried in Settings. */}
       <div className="sf-fade-enter sf-fade-enter--delay-3" style={{ marginTop: "var(--sf-space-64)" }}>
         <HairlineDivider />
-        <MonoLabel size="xs" tone="faint" style={{ display: "block", margin: "var(--sf-space-24) 0 var(--sf-space-16)" }}>
-          Log in or sign up
-        </MonoLabel>
+        {/* AccountSection carries its own ACCOUNT label; this heading only
+            earns its place for the signed-out ask. */}
+        {!signedIn ? (
+          <MonoLabel size="xs" tone="faint" style={{ display: "block", margin: "var(--sf-space-24) 0 var(--sf-space-16)" }}>
+            Log in or sign up
+          </MonoLabel>
+        ) : <div style={{ height: "var(--sf-space-24)" }} />}
         {/* Recovery path (audit 2026-09-14): a paid subscriber on a new device
             has no install row; signing in with the email they paid with is how
             the account lookup finds the subscription. Say so, plainly. */}
-        <p
-          style={{ margin: "0 0 var(--sf-space-16)", fontFamily: "var(--sf-font-serif)", fontWeight: 300, fontSize: "14px", lineHeight: 1.6, color: "var(--sf-text-quiet)" }}
-        >
-          Already subscribed? Log in with the email you paid with and your access follows you here.
-        </p>
-        <AccountSection onSubscribed={() => { try { onClose?.(); } catch { /* fine */ } }} />
+        {!signedIn ? (
+          <p
+            style={{ margin: "0 0 var(--sf-space-16)", fontFamily: "var(--sf-font-serif)", fontWeight: 300, fontSize: "14px", lineHeight: 1.6, color: "var(--sf-text-quiet)" }}
+          >
+            Already subscribed? Log in with the email you paid with and your access follows you here.
+          </p>
+        ) : null}
+        <AccountSection onAuthChange={onAuthChange} onSubscribed={() => { try { onClose?.(); } catch { /* fine */ } }} />
       </div>
     </main>
   );
