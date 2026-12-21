@@ -214,9 +214,33 @@ function HandoffSummary() {
           type="button"
           className="sf-link-quiet"
           onClick={() => {
-            let s = "";
-            try { s = buildSessionSummary() || ""; } catch { s = ""; }
-            setText(s || "Nothing on record yet — the summary builds from your practice.");
+            // 2026-12-21 audit: buildSessionSummary() returns an OBJECT
+            // ({ hasContent, intro, recurring, namings, closingNote }); this put
+            // the object straight on screen and crashed the crisis page for
+            // anyone who tapped it. Compose the plain text it was meant to be.
+            let out = "";
+            try {
+              const sum = buildSessionSummary();
+              if (sum && typeof sum === "object") {
+                const lines = [];
+                if (sum.intro) lines.push(sum.intro);
+                if (Array.isArray(sum.recurring) && sum.recurring.length) {
+                  lines.push("");
+                  lines.push("What keeps coming up:");
+                  sum.recurring.forEach((r) => { if (r && r.label) lines.push(`\u2022 ${r.label}`); });
+                }
+                if (Array.isArray(sum.namings) && sum.namings.length) {
+                  lines.push("");
+                  lines.push("In your own words, recently:");
+                  sum.namings.forEach((n) => { if (typeof n === "string" && n.trim()) lines.push(`\u2022 ${n.trim()}`); });
+                }
+                if (sum.closingNote) { lines.push(""); lines.push(sum.closingNote); }
+                out = lines.join("\n").trim();
+              } else if (typeof sum === "string") {
+                out = sum;
+              }
+            } catch { out = ""; }
+            setText(out || "Nothing on record yet — the summary builds from your practice.");
           }}
         >
           If you're about to talk to someone — a plain summary of what you've been working through, to have in hand

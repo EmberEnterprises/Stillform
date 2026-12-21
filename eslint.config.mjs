@@ -35,6 +35,9 @@ export default [
       "no-undef": "error",
       "no-dupe-keys": "error",
       "no-import-assign": "error",
+      // 2026-12-21: a stray ",," left a hole in the lessons list; looking up any
+      // lesson after the hole crashed the Library (three lessons unreachable).
+      "no-sparse-arrays": "error",
     },
   },
 ];

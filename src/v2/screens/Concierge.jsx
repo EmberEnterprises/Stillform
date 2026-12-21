@@ -239,7 +239,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
       item: safe(() => {
         const n = getNextLessonNudge(LESSONS, { includeDismissed: true });
         if (!n || !n.id) return null;
-        const lesson = LESSONS.find((l) => l.id === n.id);
+        const lesson = LESSONS.find((l) => l && l.id === n.id);
         return lesson ? `Next: ${lesson.title}` : null;
       }, null),
     },
