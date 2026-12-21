@@ -284,6 +284,24 @@ body:has(.sf-v2) {
   --sf-safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
 }
 
+/* Edge-to-edge on Android: the status bar and the navigation bar are
+   transparent and the page scrolls underneath them, so text collided with the
+   clock at the top and the system buttons at the bottom. Two fixed strips the
+   exact height of those bars, in the ground colour, keep them clean. Height is
+   0 (invisible) on desktop and anywhere without insets. */
+.sf-v2::before,
+.sf-v2::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: var(--sf-ground-deep);
+  pointer-events: none;
+  z-index: 9998;
+}
+.sf-v2::before { top: 0; height: var(--sf-safe-top); }
+.sf-v2::after { bottom: 0; height: var(--sf-safe-bottom); }
+
 .sf-page {
   /* Safe-area insets (2026-07-15): with viewport-fit=cover, notches/punch-holes
      and the gesture bar are respected on every screen at once — content never

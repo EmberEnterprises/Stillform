@@ -158,6 +158,14 @@ export default function AppV2() {
     setEntryPayload(null);
     setScreen("home");
   };
+  // 2026-12-21 (native walk): changing screens kept the previous screen's
+  // scroll position — tapping Settings from the bottom of home opened Settings
+  // already scrolled, with its top hidden under the status bar. Every screen
+  // now opens at its top.
+  useEffect(() => {
+    try { window.scrollTo(0, 0); } catch { /* non-fatal */ }
+  }, [screen]);
+
   const goSignIn = () => setScreen("paywall"); // Log in / sign up lives on the subscription page (Arlin, June 23)
 
   const renderScreen = () => {

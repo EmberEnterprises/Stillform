@@ -141,7 +141,7 @@ export default function QuickBreathe({ onTap, onOpenInfo }) {
 
   const placement = pos
     ? { left: `${pos.x}px`, top: `${pos.y}px` }
-    : { right: `${MARGIN}px`, bottom: `${MARGIN}px` };
+    : { right: `${MARGIN}px`, bottom: `calc(${MARGIN}px + var(--sf-safe-bottom, 0px))` };
 
   return (
     <>
