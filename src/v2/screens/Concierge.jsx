@@ -252,7 +252,7 @@ export default function Concierge({ onExit, onOpenSettings, onCompose, onPromise
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
       <article className="sf-fade-enter" style={{ maxWidth: 560 }}>
-        <button type="button" onClick={onExit} aria-label="Back" style={BACK}>← back</button>
+        <button type="button" onClick={onExit} aria-label="Back" className="sf-back">← back</button>
         <EditorialBlock
           label="The Concierge"
           headline="Everything it has to say, in one place"
@@ -429,12 +429,6 @@ function getPrefSafe(path) {
   try { return getPref(path); } catch { return true; }
 }
 
-const BACK = {
-  background: "transparent", border: "none", color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)", fontSize: "11px", letterSpacing: "0.14em",
-  textTransform: "uppercase", cursor: "pointer", padding: "8px 0",
-  marginBottom: "var(--sf-space-24)", WebkitTapHighlightColor: "transparent",
-};
 const ITEM_BLOCK = {
   borderBottom: "0.5px solid var(--sf-border-hairline)",
   padding: "var(--sf-space-12) 0",
