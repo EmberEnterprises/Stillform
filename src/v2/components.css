@@ -735,3 +735,20 @@ html[data-sf-reading="spacious"] .sf-v2 .sf-body {
   font-family:var(--sf-font-sans); font-size:11px; color:var(--sf-text-faint);
 }
 .sf-v2 .sf-state-key span{ display:inline-flex; align-items:center; gap:6px; }
+
+/* ── The one back link (2026-12-21 uniformity pass) ─────────────────────────
+   34 screens each carried a hand-made copy of this style and they had drifted
+   (case, size, spacing). Every "← back" now uses this class and nothing else. */
+.sf-v2 .sf-back{
+  display:inline-flex; align-items:center; min-height:44px;
+  background:transparent; border:none; padding:0 var(--sf-space-12) 0 0;
+  margin:0 0 var(--sf-space-12);
+  color:var(--sf-text-faint);
+  font-family:var(--sf-font-mono); font-size:11px; letter-spacing:0.14em;
+  text-transform:uppercase; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.sf-v2 .sf-back:focus-visible{ outline:1px solid var(--sf-accent-line); outline-offset:4px; }
+/* A page that opens with the back link sits at one height under the header,
+   whatever its other spacing class — so "← back" never jumps between screens. */
+.sf-v2 .sf-page:has(.sf-back){ padding-top: calc(var(--sf-space-32) + var(--sf-page-safe-top, var(--sf-safe-top, 0px))); }
