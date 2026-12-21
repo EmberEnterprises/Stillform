@@ -74,7 +74,7 @@ export default function Strengths({ onExit, candidate = null }) {
 
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
-      <button type="button" onClick={onExit} aria-label="Back to My Progress" style={backStyle}>
+      <button type="button" onClick={onExit} aria-label="Back to My Progress" className="sf-back">
         ← back
       </button>
 
@@ -183,12 +183,6 @@ function Field({ label, value, onChange, placeholder, rows = 2 }) {
   );
 }
 
-const backStyle = {
-  background: "transparent", border: "none", color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)", fontSize: "11px", letterSpacing: "0.14em",
-  textTransform: "uppercase", cursor: "pointer", padding: "8px 0",
-  marginBottom: "var(--sf-space-24)", WebkitTapHighlightColor: "transparent",
-};
 const cardStyle = {
   marginTop: "var(--sf-space-16)", padding: "var(--sf-space-24)",
   border: "0.5px solid var(--sf-border-quiet)", borderRadius: "var(--sf-r-default)",

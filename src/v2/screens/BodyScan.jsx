@@ -152,7 +152,7 @@ export default function BodyScan({ onExit }) {
     return (
       <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
         <article className="sf-fade-enter" style={{ maxWidth: 560 }}>
-          <button type="button" onClick={leaveWithCredit} aria-label="Finish here with credit" style={BACK}>← finish here</button>
+          <button type="button" onClick={leaveWithCredit} aria-label="Finish here with credit" className="sf-back">← finish here</button>
           <EditorialBlock
             label="Body Scan"
             headline="Read the hardware, area by area"
@@ -217,12 +217,6 @@ export default function BodyScan({ onExit }) {
   );
 }
 
-const BACK = {
-  background: "transparent", border: "none", color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)", fontSize: "11px", letterSpacing: "0.14em",
-  textTransform: "uppercase", cursor: "pointer", padding: "8px 0",
-  marginBottom: "var(--sf-space-24)", WebkitTapHighlightColor: "transparent",
-};
 const Q = {
   fontFamily: "var(--sf-font-serif)", fontWeight: 300, fontSize: "18px",
   lineHeight: 1.55, color: "var(--sf-text-primary)", margin: "var(--sf-space-12) 0 var(--sf-space-16)",
