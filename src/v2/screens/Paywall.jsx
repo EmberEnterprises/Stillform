@@ -60,19 +60,6 @@ const FREE_NOTE = {
   marginTop: "var(--sf-space-16)",
 };
 
-const BACK_BTN = {
-  background: "transparent",
-  border: "none",
-  color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)",
-  fontSize: "11px",
-  letterSpacing: "0.14em",
-  textTransform: "uppercase",
-  cursor: "pointer",
-  padding: "8px 0",
-  marginBottom: "var(--sf-space-24)",
-  WebkitTapHighlightColor: "transparent",
-};
 
 const STATE_LINE = {
   margin: 0,
@@ -193,7 +180,7 @@ export default function Paywall({ onClose }) {
     : `Signed in as ${auth.email}. Checking your subscription…`;
 
   const back = (
-    <button type="button" onClick={onClose} aria-label="Back to home" style={BACK_BTN}>
+    <button type="button" onClick={onClose} aria-label="Back to home" className="sf-back">
       ← back
     </button>
   );
