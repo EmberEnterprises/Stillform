@@ -31,7 +31,7 @@ export default function PracticeEvidence({ onExit }) {
 
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
-      <button type="button" onClick={onExit} aria-label="Back to My Progress" style={backStyle}>
+      <button type="button" onClick={onExit} aria-label="Back to My Progress" className="sf-back">
         ← back
       </button>
 
@@ -82,10 +82,6 @@ function ExerciseRow({ title, note, progress, unit, onTap }) {
 }
 
 /* ── styles ── */
-const backStyle = {
-  background: "none", border: "none", color: "var(--sf-text-quiet)",
-  fontSize: "0.85rem", cursor: "pointer", padding: "0 0 var(--sf-space-16, 16px)",
-};
 const rowStyle = {
   display: "flex", alignItems: "center", gap: "0.75rem", width: "100%",
   textAlign: "left", padding: "1rem 0", background: "none",

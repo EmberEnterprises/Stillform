@@ -83,7 +83,11 @@ export default function AppHeader({ onHome, onSignIn, onCrisis }) {
             onClick={onCrisis}
             className="sf-foot-link"
             aria-label="Support and crisis resources"
-            style={{ background: "none", border: "none", padding: 0, cursor: "pointer", opacity: 0.75 }}
+            style={{
+              background: "none", border: "none", padding: "var(--sf-space-4)", cursor: "pointer",
+              color: "var(--sf-text-faint)", fontFamily: "var(--sf-font-mono)", fontSize: "9px",
+              letterSpacing: "0.16em", textTransform: "uppercase", WebkitTapHighlightColor: "transparent",
+            }}
           >
             Support
           </button>

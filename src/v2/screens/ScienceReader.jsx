@@ -30,7 +30,7 @@ export default function ScienceReader({ entry, onExit }) {
         className="sf-page"
         style={{ paddingTop: "var(--sf-space-32)", position: "relative", zIndex: 1 }}
       >
-        <button type="button" onClick={onExit} aria-label="Back to the library" style={backStyle}>
+        <button type="button" onClick={onExit} aria-label="Back to the library" className="sf-back">
           ← the science
         </button>
 
@@ -78,19 +78,6 @@ export default function ScienceReader({ entry, onExit }) {
   );
 }
 
-const backStyle = {
-  background: "transparent",
-  border: "none",
-  color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)",
-  fontSize: "11px",
-  letterSpacing: "0.14em",
-  textTransform: "uppercase",
-  cursor: "pointer",
-  padding: "8px 0",
-  marginBottom: "var(--sf-space-24)",
-  WebkitTapHighlightColor: "transparent",
-};
 
 const sourcesListStyle = {
   listStyle: "none",

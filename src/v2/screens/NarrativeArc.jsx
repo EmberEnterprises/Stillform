@@ -40,7 +40,7 @@ export default function NarrativeArc({ onExit }) {
 
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
-      <button type="button" onClick={onExit} aria-label="Back to My Progress" style={backStyle}>
+      <button type="button" onClick={onExit} aria-label="Back to My Progress" className="sf-back">
         ← back
       </button>
 
@@ -99,14 +99,6 @@ export default function NarrativeArc({ onExit }) {
 }
 
 /* ── styles (idiom: mirror back button + sf vars) ── */
-const backStyle = {
-  background: "none",
-  border: "none",
-  color: "var(--sf-text-quiet)",
-  fontSize: "0.85rem",
-  cursor: "pointer",
-  padding: "0 0 var(--sf-space-16, 16px)",
-};
 const beatListStyle = { listStyle: "none", margin: "1.25rem 0 0", padding: 0 };
 const beatItemStyle = {
   display: "flex",

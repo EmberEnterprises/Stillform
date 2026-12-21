@@ -22,7 +22,7 @@ export default function SeasonReview({ onExit }) {
 
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
-      <button type="button" onClick={onExit} aria-label="Back to My Progress" style={backStyle}>
+      <button type="button" onClick={onExit} aria-label="Back to My Progress" className="sf-back">
         ← back
       </button>
 
@@ -120,19 +120,6 @@ function Section({ label, children }) {
   );
 }
 
-const backStyle = {
-  background: "transparent",
-  border: "none",
-  color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)",
-  fontSize: "11px",
-  letterSpacing: "0.14em",
-  textTransform: "uppercase",
-  cursor: "pointer",
-  padding: "8px 0",
-  marginBottom: "var(--sf-space-24)",
-  WebkitTapHighlightColor: "transparent",
-};
 
 const bodyStyle = {
   fontFamily: "var(--sf-font-serif)",

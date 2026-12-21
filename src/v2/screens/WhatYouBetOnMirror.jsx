@@ -59,13 +59,13 @@ export default function WhatYouBetOnMirror({ onExit }) {
 
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
-      <button type="button" onClick={onExit} aria-label="Back to My Progress" style={backStyle}>
+      <button type="button" onClick={onExit} aria-label="Back to My Progress" className="sf-back">
         ← back
       </button>
 
       <EditorialBlock
         label="My Progress"
-        headline="What You Bet On"
+        headline="What you bet on"
         headlineSize="md"
         body="What you were sure of, next to what actually happened. The gap is the data — seeing it accumulate quietly lowers the prior. No score, nothing to track."
         rule
@@ -108,19 +108,6 @@ export default function WhatYouBetOnMirror({ onExit }) {
   );
 }
 
-const backStyle = {
-  background: "transparent",
-  border: "none",
-  color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)",
-  fontSize: "11px",
-  letterSpacing: "0.14em",
-  textTransform: "uppercase",
-  cursor: "pointer",
-  padding: "8px 0",
-  marginBottom: "var(--sf-space-24)",
-  WebkitTapHighlightColor: "transparent",
-};
 
 const framingStyle = {
   fontFamily: "var(--sf-font-serif)",

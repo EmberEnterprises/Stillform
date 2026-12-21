@@ -21,7 +21,7 @@ export default function NamingLedger({ onExit }) {
 
   return (
     <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
-      <button type="button" onClick={onExit} aria-label="Back to My Progress" style={BACK}>
+      <button type="button" onClick={onExit} aria-label="Back to My Progress" className="sf-back">
         ← back
       </button>
       <EditorialBlock
@@ -53,12 +53,6 @@ export default function NamingLedger({ onExit }) {
   );
 }
 
-const BACK = {
-  background: "transparent", border: "none", color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)", fontSize: "11px", letterSpacing: "0.14em",
-  textTransform: "uppercase", cursor: "pointer", padding: "8px 0",
-  marginBottom: "var(--sf-space-24)", WebkitTapHighlightColor: "transparent",
-};
 const LINE = {
   fontFamily: "var(--sf-font-serif)", fontWeight: 300, fontSize: "15px",
   lineHeight: 1.7, color: "var(--sf-text-secondary)", margin: "var(--sf-space-8) 0 0",

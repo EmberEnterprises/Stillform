@@ -25,7 +25,7 @@ export default function PinGate({ onUnlock }) {
   };
 
   return (
-    <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)", maxWidth: 560, margin: "0 auto", textAlign: "center" }}>
+    <main className="sf-page" style={{ paddingTop: "calc(var(--sf-space-32) + var(--sf-safe-top, 0px))", maxWidth: 560, margin: "0 auto", textAlign: "center" }}>
       <h1 style={{ fontFamily: "var(--sf-font-serif)", fontWeight: 300, fontSize: "28px", margin: "48px 0 8px", color: "var(--sf-text-primary)" }}>
         Stillform
       </h1>

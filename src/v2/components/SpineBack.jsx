@@ -27,7 +27,7 @@ export default function SpineBack({ onBack, label = "← home" }) {
       aria-label="Back to home"
       style={{
         position: "absolute",
-        top: "var(--sf-space-16, 16px)",
+        top: "calc(var(--sf-space-16, 16px) + var(--sf-safe-top, 0px))",
         left: "var(--sf-space-16, 16px)",
         minWidth: "44px",
         minHeight: "44px",

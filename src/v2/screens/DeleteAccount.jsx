@@ -58,6 +58,7 @@ export default function DeleteAccount({ onExit }) {
   if (phase === "error") {
     return (
       <main className="sf-page sf-page--hero">
+        <button type="button" onClick={onExit} aria-label="Back" className="sf-back">← back</button>
         <div className="sf-fade-enter">
           <EditorialBlock
             label="Not done"
@@ -81,6 +82,7 @@ export default function DeleteAccount({ onExit }) {
 
   return (
     <main className="sf-page sf-page--hero">
+      <button type="button" onClick={onExit} aria-label="Back" className="sf-back">← back</button>
       <div className="sf-fade-enter">
         <EditorialBlock
           label="Delete your account"
