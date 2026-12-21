@@ -100,19 +100,7 @@ export default function ContextProfile({ onExit }) {
         type="button"
         onClick={onExit}
         aria-label="Back to home"
-        style={{
-          background: "transparent",
-          border: "none",
-          color: "var(--sf-text-faint)",
-          fontFamily: "var(--sf-font-mono)",
-          fontSize: "11px",
-          letterSpacing: "0.14em",
-          textTransform: "uppercase",
-          cursor: "pointer",
-          padding: "8px 0",
-          marginBottom: "var(--sf-space-24)",
-          WebkitTapHighlightColor: "transparent",
-        }}
+        className="sf-back"
       >
         ← back
       </button>

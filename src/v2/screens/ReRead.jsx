@@ -90,7 +90,7 @@ export default function ReRead({ onExit, onNavigate }) {
     return (
       <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
         <article className="sf-fade-enter" style={{ maxWidth: 560 }}>
-          <button type="button" onClick={onExit} aria-label="Back" style={BACK}>← back</button>
+          <button type="button" onClick={onExit} aria-label="Back" className="sf-back">← back</button>
           <EditorialBlock
             label="The Re-Read"
             headline="A memory, read wider"
@@ -124,7 +124,7 @@ export default function ReRead({ onExit, onNavigate }) {
     return (
       <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
         <article className="sf-fade-enter" style={{ maxWidth: 560 }}>
-          <button type="button" onClick={() => setBeat("choose")} aria-label="Back" style={BACK}>← back</button>
+          <button type="button" onClick={() => setBeat("choose")} aria-label="Back" className="sf-back">← back</button>
           <MonoLabel size="xs" tone="faint">Tell it</MonoLabel>
           <p style={Q}>Tell the memory the way you carry it — the version that plays in your head.</p>
           <textarea
@@ -178,7 +178,7 @@ export default function ReRead({ onExit, onNavigate }) {
       return (
         <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
           <article className="sf-fade-enter" style={{ maxWidth: 560 }}>
-            <button type="button" onClick={() => setBeat("tell")} aria-label="Back" style={BACK}>← back</button>
+            <button type="button" onClick={() => setBeat("tell")} aria-label="Back" className="sf-back">← back</button>
             <MonoLabel size="xs" tone="faint">Not this one</MonoLabel>
             <p style={Q}>{(result && result.note) || "This one isn't a re-read. It deserves more than a widening exercise."}</p>
             <Button variant="primary" onClick={goCrisis}>Where to take it</Button>
@@ -213,7 +213,7 @@ export default function ReRead({ onExit, onNavigate }) {
     return (
       <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
         <article className="sf-fade-enter" style={{ maxWidth: 560 }}>
-          <button type="button" onClick={() => setBeat("questions")} aria-label="Back" style={BACK}>← back</button>
+          <button type="button" onClick={() => setBeat("questions")} aria-label="Back" className="sf-back">← back</button>
           <MonoLabel size="xs" tone="faint">The re-read</MonoLabel>
           <p style={Q}>
             Now tell it again — same event, wider frame. In your words; this is the version that
@@ -257,12 +257,6 @@ export default function ReRead({ onExit, onNavigate }) {
   );
 }
 
-const BACK = {
-  background: "transparent", border: "none", color: "var(--sf-text-faint)",
-  fontFamily: "var(--sf-font-mono)", fontSize: "11px", letterSpacing: "0.14em",
-  textTransform: "uppercase", cursor: "pointer", padding: "8px 0",
-  marginBottom: "var(--sf-space-24)", WebkitTapHighlightColor: "transparent",
-};
 const Q = {
   fontFamily: "var(--sf-font-serif)", fontWeight: 300, fontSize: "18px",
   lineHeight: 1.55, color: "var(--sf-text-primary)", margin: "var(--sf-space-12) 0 var(--sf-space-16)",
