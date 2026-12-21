@@ -396,7 +396,7 @@ export default function Onboarding({ onComplete, onEscapeToBreath }) {
   /* ── CALIBRATION ── */
   if (phase === "cal") {
     return (
-      <main className="sf-page" style={{ paddingTop: "var(--sf-space-32)" }}>
+      <main className="sf-page" style={{ paddingTop: "calc(var(--sf-space-32) + var(--sf-safe-top, 0px))" }}>
         <article className="sf-fade-enter" style={{ maxWidth: 560 }}>
           <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between" }}>
             <MonoLabel size="xs" tone="faint">{beat.kicker}</MonoLabel>
