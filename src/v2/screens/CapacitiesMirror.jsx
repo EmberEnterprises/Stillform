@@ -72,8 +72,13 @@ export default function CapacitiesMirror({ onExit }) {
           const lr = latest?.results?.reading;
           const fr = first?.results?.reading;
           const moved = takeCount > 1 && fr?.key && lr?.key && fr.key !== lr.key;
+          // 2026-12-21 audit: this line was built for every capacity, taken or
+          // not — a capacity with no take has latest === null, so the whole
+          // screen crashed for anyone who hadn't measured all four.
           const measureLine =
-            takeCount <= 1
+            !latest || !first
+              ? ""
+              : takeCount <= 1
               ? `Measured ${formatDate(latest.takenAt)}`
               : moved
               ? `Measured ${takeCount}× · the read has moved since ${formatDate(first.takenAt)}`
