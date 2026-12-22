@@ -10,8 +10,8 @@ import {
  *
  * Play policy (and plain decency) requires that an account with sign-in can be
  * deleted. This verifies the caller's own access token, then deletes:
- *   1. their personal data rows (subscription state, org membership) keyed by
- *      user_id, via the service-role key;
+ *   1. their personal data rows (subscription state, org membership, cloud
+ *      backups) keyed by user_id, via the service-role key;
  *   2. their Supabase auth user, via the admin API.
  *
  * It deletes ONLY the authenticated caller's own id — never an id from the body.
@@ -19,8 +19,9 @@ import {
  * anonymized identity_key, not user_id) are intentionally NOT individually
  * addressable and are out of scope; nothing here is personal data by row.
  *
- * The user's practice history (sessions, journal, signal log) lives encrypted
- * on-device, not in Supabase — the client wipes that locally after this returns.
+ * The user's practice history (sessions, journal, signal log) lives on-device;
+ * the client wipes that locally after this returns. A signed-in user's cloud
+ * backups of that history DO live in Supabase and are deleted here.
  */
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
@@ -33,6 +34,12 @@ const CORS_OPTIONS = { methods: "POST, OPTIONS" };
 const USER_KEYED_TABLES = [
   "stillform_subscription_state",
   "stillform_org_members",
+  // 2026-12-21 claims audit: cloud backups (the user's whole practice record,
+  // saved automatically once signed in) were NOT in this list, and the table
+  // has no cascade from the auth user — so "delete my account" left every
+  // backup on the server while the app, the FAQ and the deletion page all
+  // promised no copy was kept. This closes that.
+  "stillform_v2_backups",
 ];
 
 async function serviceFetch(path, init = {}) {
