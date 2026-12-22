@@ -705,16 +705,4 @@ const ITEMS = [
       </>
     ),
   },
-  {
-    id: "concierge-morning-row",
-    q: "What is the morning row, and how do I set it up?",
-    a: (
-      <>
-        It&rsquo;s a set of one-tap shortcuts to the apps you open first &mdash; it works alongside
-        your other apps, never replacing them. In Settings, open the morning-row editor, add a
-        shortcut with a name and the app&rsquo;s link (most apps have a web link; some have a deep
-        link in their share menu), and reorder them into the sequence you actually use.
-      </>
-    ),
-  },
 ];

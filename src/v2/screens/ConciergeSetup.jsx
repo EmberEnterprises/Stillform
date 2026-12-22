@@ -147,14 +147,6 @@ export default function ConciergeSetup({ onExit, onOpenFAQ }) {
         <Step n={2}>That's all — the app pulls the local forecast (including the rain window the umbrella note uses) on its own.</Step>
         <p style={P}>Location is coarse and used only for the forecast. Revoke it any time and the weather voices simply go quiet.</p>
 
-        <p style={H}>Build your morning row (optional).</p>
-        <p style={P}>
-          The morning row is a set of one-tap shortcuts to the apps you open first — the ones that order your
-          morning. It works alongside your other apps rather than replacing them.
-        </p>
-        <Step n={1}>In Settings, open the morning-row editor.</Step>
-        <Step n={2}>Add a shortcut: give it a name and the app's link. Most apps have a web link you can paste; some have a deep link you'll find in that app's share menu.</Step>
-        <Step n={3}>Reorder them into the sequence you actually use. Leave anything off you don't want.</Step>
       </Half>
 
       <section style={{ ...SECTION, marginBottom: "var(--sf-space-48)" }}>
