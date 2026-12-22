@@ -4,6 +4,7 @@ import MonoLabel from "./MonoLabel.jsx";
 import HairlineDivider from "./HairlineDivider.jsx";
 import { requestCode, verifyCode, getAuthState, signOut } from "../lib/authApi.js";
 import { refreshSubscriptionStatus } from "../lib/subscriptionApi.js";
+import { getPref, setPref } from "../lib/userPrefs.js";
 import { saveBackup, listBackups, fetchBackup, applyRestore, deviceHasPracticeData, linkInstallToAccount } from "../lib/backupApi.js";
 
 /**
@@ -21,6 +22,12 @@ export default function AccountSection({ onSubscribed, onAuthChange } = {}) {
   const [code, setCode] = useState("");
   const [note, setNote] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [autoBackup, setAutoBackup] = useState(() => { try { return getPref("account.autoBackup") === true; } catch { return false; } });
+  const toggleAutoBackup = () => {
+    const v = !autoBackup;
+    setAutoBackup(v);
+    try { setPref("account.autoBackup", v); } catch { /* fine */ }
+  };
   const [backups, setBackups] = useState(null); // null = not loaded
   const [restoreTarget, setRestoreTarget] = useState(null);
   const [confirmText, setConfirmText] = useState("");
@@ -44,10 +51,16 @@ export default function AccountSection({ onSubscribed, onAuthChange } = {}) {
     if (r.ok) {
       setAuth(getAuthState()); setStep("idle"); setCode("");
       try { onAuthChange?.(getAuthState()); } catch { /* fine */ }
-      setNote("Signed in. Backing up…");
       linkInstallToAccount().catch(() => { /* soft — A5 */ });
-      const b = await saveBackup();
-      setNote(b.ok ? "Signed in. First backup saved." : "Signed in. Backup will retry on next open.");
+      // 2026-12-21: signing in no longer uploads anything by itself. A backup
+      // is taken here only if the user has turned automatic backup on.
+      if (autoBackup) {
+        setNote("Signed in. Backing up…");
+        const b = await saveBackup();
+        setNote(b.ok ? "Signed in. Backup saved." : "Signed in. Backup will retry on next open.");
+      } else {
+        setNote("Signed in. Nothing has been uploaded — backup is off until you turn it on.");
+      }
       // Recovery (audit 2026-09-14): re-check subscription by ACCOUNT now that
       // a token exists, so a subscriber on a new device is let in immediately
       // instead of on the next app boot.
@@ -114,8 +127,8 @@ export default function AccountSection({ onSubscribed, onAuthChange } = {}) {
       {!auth.signedIn ? (
         <>
           <p style={FAINT}>
-            An account backs your practice up, restores it on another device,
-            and carries your subscription with it. Nothing else needs it.
+            An account carries your subscription across devices. It can also
+            keep a backup of your practice, only if you turn that on.
           </p>
           {step === "idle" && (
             <Button variant="secondary" onClick={() => setStep("email")}>Log in or sign up with email</Button>
@@ -161,6 +174,23 @@ export default function AccountSection({ onSubscribed, onAuthChange } = {}) {
           {lastBackupAt && (
             <p style={FAINT}>Last backup: {new Date(lastBackupAt).toLocaleString()}</p>
           )}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "var(--sf-space-12)", margin: "var(--sf-space-8) 0 0" }}>
+            <span style={{ color: "var(--sf-text-primary)", fontSize: "15px" }}>Automatic backup</span>
+            <button
+              type="button"
+              onClick={toggleAutoBackup}
+              style={autoBackup ? TOGGLE_ON : TOGGLE_OFF}
+              aria-pressed={autoBackup}
+              aria-label="Toggle automatic cloud backup"
+            >
+              {autoBackup ? "On" : "Off"}
+            </button>
+          </div>
+          <p style={{ ...FAINT, margin: "4px 0 var(--sf-space-16)" }}>
+            {autoBackup
+              ? "On: a copy of your practice record is saved to your account about once a day, so it survives a lost phone. Turn it off any time; deleting your account deletes every copy."
+              : "Off: nothing you write leaves this device except what you send to the AI. Turn this on to keep a copy in your account, or use Back up now for a one-time copy."}
+          </p>
           <div style={{ display: "flex", gap: "var(--sf-space-12)", flexWrap: "wrap" }}>
             <Button variant="secondary" onClick={doBackup} disabled={busy}>
               {busy ? "Working…" : "Back up now"}
@@ -238,3 +268,15 @@ const SECTION = { marginTop: "var(--sf-space-32)", marginBottom: "var(--sf-space
 const ROW = { fontSize: "15px", lineHeight: 1.5, margin: "0 0 12px" };
 const FAINT = { color: "var(--sf-text-faint)", fontSize: "13px", lineHeight: 1.5, margin: "0 0 16px" };
 const LINK = { color: "inherit", textDecoration: "underline", textUnderlineOffset: "3px" };
+const TOGGLE_BASE = {
+  minWidth: "64px",
+  minHeight: "40px",
+  borderRadius: "12px",
+  fontFamily: "var(--sf-font-mono)",
+  fontSize: "12px",
+  letterSpacing: "0.06em",
+  cursor: "pointer",
+  WebkitTapHighlightColor: "transparent",
+};
+const TOGGLE_ON = { ...TOGGLE_BASE, background: "var(--sf-text-primary)", color: "var(--sf-ground-deep)", border: "0.5px solid var(--sf-text-primary)" };
+const TOGGLE_OFF = { ...TOGGLE_BASE, background: "transparent", color: "var(--sf-text-quiet)", border: "0.5px solid var(--sf-border-emphasis)" };

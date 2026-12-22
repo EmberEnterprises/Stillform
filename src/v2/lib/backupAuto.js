@@ -19,6 +19,12 @@
 
 import { getAuthState } from "./authApi.js";
 import { saveBackup, APP_VERSION } from "./backupApi.js";
+import { getPref } from "./userPrefs.js";
+
+/** Automatic backup is the user's switch (account.autoBackup), OFF by default. */
+export function isAutoBackupOn() {
+  try { return getPref("account.autoBackup") === true; } catch { return false; }
+}
 
 const LAST_VERSION_KEY = "stillform_v2_last_version";
 const LAST_BACKUP_KEY = "stillform_v2_last_backup_at";
@@ -33,7 +39,7 @@ export async function runVersionGatedBackup() {
   const versionChanged = !!last && last !== APP_VERSION;
   let backedUp = false;
 
-  if (versionChanged && getAuthState().signedIn) {
+  if (versionChanged && getAuthState().signedIn && isAutoBackupOn()) {
     try {
       const r = await saveBackup();
       backedUp = !!r?.ok;
@@ -49,6 +55,7 @@ export async function runVersionGatedBackup() {
 /** Post-session quiet refresh, 24h-gated. Fire-and-forget. */
 export function maybeOpportunisticBackup() {
   if (!getAuthState().signedIn) return;
+  if (!isAutoBackupOn()) return;
   let lastAt = 0;
   try {
     const raw = localStorage.getItem(LAST_BACKUP_KEY);

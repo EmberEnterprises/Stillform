@@ -31,6 +31,10 @@ const KEY = "stillform_v2_prefs";
 export const PREF_DEFAULTS = {
   practice: { defaultBreathing: "quick-reset", hapticPacing: false },
   ai: { directness: "standard" },
+  // 2026-12-21 (Arlin's decision): cloud backup is a real switch, OFF until
+  // the user turns it on. Signing in alone uploads nothing. The FAQ and Terms
+  // always said backup was opt-in; before this it ran automatically.
+  account: { autoBackup: false },
   concierge: {
     volume: "adaptive",
     meetingPrompts: true,
@@ -53,6 +57,7 @@ const VALID = {
   // space, softer edges; "direct" = fewer cushions, straighter naming.
   // Doctrine unchanged at every setting: suggestive never deterministic.
   "ai.directness": ["gentle", "standard", "direct"],
+  "account.autoBackup": [true, false],
   "concierge.volume": ["adaptive", "soft"],
   // Per-voice switches: each concierge voice individually silenceable —
   // consent granular, never all-or-nothing.
